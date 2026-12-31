@@ -1,46 +1,61 @@
-# Quiz: 街のアレ（Quiz: Street Things）
+# Quiz: 街のアレ
 
-毎日見ているのに、名前も理由も知らない「街のアレ」を、100問のクイズと47種類の図鑑で紹介するウェブサイトです。日本語と英語、四択と「自分で考える」を切り替えられます。
+毎日見ているのに、名前も理由も知らない「街のアレ」を、クイズと図鑑で紹介するウェブサイトです。
 
-## ファイル
+<p>
+  <img src="images/tile-lines.svg" width="32%" alt="線の形をした点字ブロック">
+  <img src="images/manhole.svg" width="32%" alt="マンホールのふた">
+  <img src="images/reflector-fan.svg" width="32%" alt="風車のついた反射板">
+</p>
 
-| ファイル | 中身 |
-|---|---|
-| `index.html` | サイト本体。画面、問題、図鑑、絵がすべて入っている |
-| `fonts/` | フォント「LINE Seed JP」を、サイトで使う文字だけに絞ったものと、そのライセンス |
+[English](#english)
 
-ビルドは不要です。静的サイトを置けるサービスに、このフォルダーの中身をそのまま置けば動きます。
+## できること
 
-手元で見るときは、このフォルダーで次を実行して `http://localhost:8000` を開きます。
+- **クイズ 100問**：道路、建物、信号など6つのジャンルと、3段階の難易度から選べます
+- **図鑑 47種類**：街で見かけるものの名前と、その理由をまとめて読めます
+- **2つの遊び方**：「四択」と、答えを考えてから確かめる「自分で考える」を切り替えられます
+- **答えの絵**：正解を確認すると、絵が答えを説明するものに変わります
+- **日本語と英語**：いつでも切り替えられます
+
+無料で遊べます。広告やアクセス解析はなく、回答の記録は遊んでいる人のブラウザの中だけに保存されます。
+
+## 手元で動かす
+
+ビルドやインストールは不要です。リポジトリをダウンロードして、そのフォルダーで次を実行し、`http://localhost:8000` を開きます。
 
 ```
 python -m http.server 8000
 ```
 
-## 公開のしかた（Netlify）
+## 構成
 
-NetlifyでこのGitHubリポジトリを選んでつなぎます。Build commandは空、Publish directoryは `.`（このフォルダー）にします。あとは `main` にPushするたびに自動で更新されます。
+HTML、CSS、JavaScriptだけで作った静的サイトです。
 
-## 運営者の情報
+| 場所 | 中身 |
+|---|---|
+| `index.html` | 画面、問題、図鑑の文章 |
+| `images/` | 問題と図鑑の絵、背景の絵（SVG） |
+| `images/answers/` | 答えの絵（SVG）。ファイル名は問題の番号 |
+| `fonts/` | LINE Seed JP。サイトで使う文字だけを収録 |
 
-`index.html` の `const SITE={` に、運営者の名前、問い合わせ先、置いているサービス、公開日があります。「このサイトについて」と「プライバシーポリシー」の両方に使われます。
+## まちがいを見つけたら
 
-## 公開する前の確認
+内容の誤りや不具合は、[Issues](https://github.com/9ra369/quiz-street-things/issues) でお知らせください。
 
-- [ ] 問題と図鑑の内容を、出典の元のページで確かめる。特に年、長さ、高さなどの数字
-- [ ] 「このサイトについて」と「プライバシーポリシー」を読み、自分の方針と合っているか確かめる
-- [ ] スマホの実機で、最初から最後まで1回遊んでみる
+## フォントのライセンス
 
-## 決めていること
+LINE Seed JP（© LY Corporation）は、[SIL Open Font License 1.1](fonts/OFL.txt) にもとづいて使っています。
 
-- 収益化はしない。広告、アフィリエイト、有料のサービスは入れない
-- 外部へ情報を送らない。アクセス解析などを入れるときは、先にプライバシーポリシーへ、送る情報、送り先、目的を書く
+---
 
-## 問題や文章を直したとき
+## English
 
-フォントには、サイトで使う文字しか入っていません。新しい漢字を足すと、その文字だけ別の書体で表示されます。気になるときは、元のフォントから作り直してください（`pyftsubset` などを使う）。
+**Quiz: Street Things** is a website about the things you see on Japanese streets every day but may not know the name of, or the reason for.
 
-## ライセンス
+- 100 questions in six categories and three levels, plus a guide to 47 things
+- Multiple choice, or think it through yourself and then check
+- The picture changes to explain the answer once you have seen it
+- Available in Japanese and English, with no ads or analytics
 
-- フォント：LINE Seed JP（© LY Corporation）、SIL Open Font License 1.1。全文は `fonts/OFL.txt`
-- サイトの文章、絵、プログラム：まだ決めていない
+To run it locally, serve this folder with `python -m http.server 8000` and open `http://localhost:8000`. No build step is needed.
