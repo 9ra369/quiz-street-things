@@ -147,6 +147,17 @@ aside .rows{display:block;border-top:0}aside .rows a{padding-inline:0}
 .sec.tint{margin-top:52px;padding-block:36px 44px;background:#eaf4fc;box-shadow:0 0 0 100vmax #eaf4fc;clip-path:inset(0 -100vmax)}
 .foot{background:linear-gradient(120deg,#1b2530,#1b3358)}
 @media(max-width:600px){.dbox{border-radius:0 20px 0 20px}}
+/* 実際の写真 */
+.pw{position:relative}.ph{position:absolute;inset:0;width:100%;height:calc(100% - 3px);object-fit:cover;background:var(--ink)}.pw:not(.on) .ph,.pw:not(.on) .phc{display:none}.phc{position:absolute;left:0;bottom:3px;max-width:calc(100% - 160px);padding:3px 8px;background:rgb(15 22 30/.78);color:#fff;font-size:12px;line-height:1.4}
+.phs{position:absolute;right:12px;bottom:15px;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:99px;background:#fff;color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}.phs:hover{background:var(--y)}
+.phb{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.phb img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--ink);border:1px solid var(--ink)}.pw .ph.all,.phb .all{object-fit:contain}
+.phf .phb{width:auto}.phf .all{width:auto;max-width:100%;max-height:340px;aspect-ratio:auto}.zk .phb .all{background:#dfe5ea}
+.phf{margin:0;padding:0 20px 20px}.phf figcaption{margin-top:6px;font-size:14px;color:var(--sub);line-height:1.5}
+@media(max-width:400px){:lang(en) .logo{font-size:15px}:lang(en) .bar .in{column-gap:8px}}
+.zk .m a:first-child{font-weight:400;color:inherit}.zk .m>a:first-child{color:var(--blue);font-weight:700}
+.zk .wp .d{grid-column:2}.zk .wp .phb{align-self:start}
+#big{border:0;padding:0;background:none;max-width:min(94vw,960px);max-height:94vh}#big::backdrop{background:rgb(15 22 30/.82)}#big figure{margin:0;background:#fff}#big img{display:block;max-width:100%;max-height:calc(94vh - 76px);margin:auto}#big figcaption{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:12px 16px;font-size:14px}#big figcaption .btn{margin-left:auto}
+@media(max-width:600px){.dbox>div:first-child{display:contents}.dbox .a{order:1}.phf{order:2;padding:0 16px 18px}}
 .legal{max-width:760px;padding-block:8px 0}.legal h2{font-size:20px;border-bottom:3px solid var(--ink);padding-bottom:6px;margin:36px 0 12px}.legal p+p,.legal ul+p,.legal p+ul{margin-top:10px}.legal ul{list-style:disc;padding-left:1.4em}.legal li{padding:2px 0}
 .foot .legalnav{grid-column:1/-1;border-top:1px solid rgb(255 255 255/.3);padding-top:16px;display:flex;flex-wrap:wrap;gap:6px 24px}.legalnav a{padding:6px 0;text-underline-offset:4px}
 </style>
@@ -154,7 +165,7 @@ aside .rows{display:block;border-top:0}aside .rows a{padding-inline:0}
 <div id="v-list" hidden><div class="ttl" id="lt"></div><div class="in"><div class="sec"><div class="cards" id="lc"></div><div class="mid"><button class="btn" data-more data-en="Show more">もっと見る</button></div></div><div class="sec" id="lz"></div></div></div>
 <div id="v-zukan" hidden><div class="ttl" style="--c:var(--blue);--t:#fff"><div class="in"><h1 tabindex="-1" data-en="Guide">図鑑</h1><p data-en="47 things you see in Japanese towns, with their names, jobs and sources.">47種類の街のアレ。名前、役割、出典をまとめています。</p></div></div><div class="in" id="zall"></div></div>
 <div id="v-page" hidden><div class="ttl" style="--c:var(--blue);--t:#fff"><div class="in"><h1 tabindex="-1" id="ptitle"></h1></div></div><div class="in"><div class="legal" id="ptext"></div></div></div>
-</main>
+</main><dialog id="big"></dialog>
 <footer class="foot"><div class="in">
 <div><h2 data-en="Quiz: Street Things">Quiz: 街のアレ</h2><p data-en="A quiz and picture guide to things people see every day in Japan without knowing their names or reasons. Facts come from public documents and articles, and every entry links to its source. The sources are in Japanese. Rules and designs can differ by area and over time.">毎日見ているのに名前も理由も知らないものを、クイズと図鑑で紹介しています。内容は官公庁の資料や記事をもとにし、すべてに出典をつけました。基準や設置のしかたは、地域や時期で違うことがあります。</p></div>
 <div><h3 data-en="Level">難易度</h3><ul id="fl"></ul></div><div><h3 data-en="Place">場所</h3><ul id="fc"></ul></div>
@@ -483,10 +494,53 @@ const EQ=[
 const ES={'くるまのニュース':'Kuruma News','乗りものニュース':'Norimono News','ウォーカープラス':'Walkerplus','カーミー':'CarMe','ヤングマシン':'Young Machine','神奈川新聞':'Kanagawa Shimbun','大田区':'Ota City, Tokyo','埼玉県':'Saitama Prefecture','国土交通省 中部地方整備局':'MLIT Chubu Regional Bureau','ニュースイッチ':'Newswitch','東京電力パワーグリッド':'TEPCO Power Grid','NTT東日本':'NTT East','国土交通省':'MLIT','ヨムーノ':'Yomuno','福岡市消防局':'Fukuoka City Fire Bureau','神戸市':'Kobe City','NEWSポストセブン':'News Post Seven','名古屋市':'Nagoya City','モーターファン':'Motor Fan','岡山大学':'Okayama University'};
 const CT=[...new Set(L.map(x=>x[2]))],CP=['road-mirror','manhole-pattern','signal','pole-stripes','window-triangle','postbox'];
 
+/* 実際の写真（images/photos/）：図鑑の番号, ファイル名, 作者, ライセンス, その全文, 元のページ, 一言, 一言（英語）, 1=切らずに全体を見せる */
+const PH=[
+[1,"guardrail-end","運動会プロテインパワー","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Brown_guardrail_2023-06.jpg","","",0],
+[2,"reflector","運動会プロテインパワー","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Large_reflector_delineator_2022-11.jpg","","",1],
+[4,"lane-post","運動会プロテインパワー","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Pole-cone.jpg","","",1],
+[5,"blinker","運動会プロテインパワー","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:LED_blinker_light_(up),_Ogikubo_202406.jpg","","",1],
+[6,"chatter-bar","","Public domain","","https://commons.wikimedia.org/wiki/File:%E3%83%81%E3%83%A3%E3%83%83%E3%82%BF%E3%83%BC%E3%83%90%E3%83%BC.jpg","","",0],
+[7,"cats-eye","Loganberry","Public domain","","https://commons.wikimedia.org/wiki/File:Catseye_closeup.jpg","海外の例","From overseas",0],
+[8,"slope-rings","Misei sen","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","https://commons.wikimedia.org/wiki/File:Shinku_konkuri-to_hoso.jpg","","",0],
+[10,"road-grooves","Shift","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/","https://commons.wikimedia.org/wiki/File:Grooving_method.jpg","","",0],
+[11,"crosswalk","Shift","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/","https://commons.wikimedia.org/wiki/File:Crosswalk_01.jpg","今の横断歩道","A crossing of today",0],
+[14,"road-mirror","Quercus acuta","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Mt._Fuji_seen_from_Horiuchi_-_01.jpg","","",0],
+[15,"pipe-fence","Sizenseksaifon","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:%E3%82%AC%E3%83%BC%E3%83%89%E3%83%91%E3%82%A4%E3%83%97.jpg","","",0],
+[16,"bollard","Leda Vannaclip","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Stainless_steel_bollard_SSP150.JPG","ステンレス製の例","Stainless steel ones",0],
+[17,"tile-lines","Haragayato","CC BY-SA 2.5","https://creativecommons.org/licenses/by-sa/2.5","https://commons.wikimedia.org/wiki/File:Tenji-block.JPG","","",0],
+[18,"tile-dots","Haragayato","CC BY-SA 2.5","https://creativecommons.org/licenses/by-sa/2.5","https://commons.wikimedia.org/wiki/File:Tenji-block.JPG","","",1],
+[19,"escort-line","Hanasakijijii","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0","https://commons.wikimedia.org/wiki/File:%E6%A8%AA%E6%96%AD%E6%AD%A9%E9%81%93%E7%94%A8%E7%82%B9%E5%AD%97%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF.jpg","","",1],
+[20,"manhole","栗原 岳","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Manhole.cover.in.tokyo.city.tipe.jpg","東京","Tokyo",1],
+[21,"manhole-pattern","Thirteen-fri","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0","https://commons.wikimedia.org/wiki/File:Manhole_Cover_in_Tokyo.jpg","東京","Tokyo",1],
+[24,"boundary","M-ogino","CC BY 4.0","https://creativecommons.org/licenses/by/4.0","https://commons.wikimedia.org/wiki/File:%E5%A2%83%E7%95%8C%E6%A8%99006.jpg","矢印の例","One with an arrow",0],
+[25,"subway-grate","Deans Charbal","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:White_bodega_cat_outside_in_the_sun,_east_sidewalk_of_Lexington_Av_between_110th_and_111th_St,_East_Harlem,_Manhattan.jpg","ニューヨークの例","In New York",0],
+[26,"signal","CAMMIYA","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Nakada_cross,Sendai.jpg","","",0],
+[27,"signal-tall","ぱる♂","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/","https://commons.wikimedia.org/wiki/File:Traffic-signal.JPG","","",1],
+[28,"signal-thin","けいきゅん","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:%E4%BF%A1%E5%8F%B7%E9%9B%BB%E6%9D%90%E7%AD%90%E4%BD%93%E3%83%95%E3%83%BC%E3%83%89%E3%83%AC%E3%82%B9250%E3%8E%9C(%E4%BA%AC%E4%B8%89%E8%A3%BD%E4%BD%9C%E6%89%80%E8%A3%BD).jpg","","",0],
+[30,"pole-stripes","ketou-daisuki","CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0","https://commons.wikimedia.org/wiki/File:%E9%9B%BB%E6%9F%B1_(1588865280).jpg","夜の様子","At night",0],
+[36,"red-white-tower","Phonon.b","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0","https://commons.wikimedia.org/wiki/File:Transmission_tower_with_red_and_white_paint2.jpg","","",1],
+[39,"fire-inlet","妖精書士","Public domain","","https://commons.wikimedia.org/wiki/File:Firefighting_plumbing_In01.JPG","","",1],
+[40,"elevator-mirror","MIKI Yoshihito","CC BY 2.0","https://creativecommons.org/licenses/by/2.0","https://commons.wikimedia.org/wiki/File:Vloerlijn_stickers_in_een_lift_in_Sapporo,_-9_juni_2020.jpg","","",0],
+[42,"wall-block","Ishikawa Ken","CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0","https://commons.wikimedia.org/wiki/File:Concrete_block_03.jpg","","",0],
+[43,"barber-pole","Corpse Reviver","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/","https://commons.wikimedia.org/wiki/File:Barber%27s_signboard.jpg","","",1],
+[44,"soba-curtain","nyaa_birdies_perch","CC BY-SA 2.0","https://creativecommons.org/licenses/by-sa/2.0","https://commons.wikimedia.org/wiki/File:Soba_restaurant_by_nyaa_birdies_perch_in_Gunma.jpg","看板の例","On a signboard",0],
+[45,"lottery-drum","katorisi","CC BY 3.0","https://creativecommons.org/licenses/by/3.0","https://commons.wikimedia.org/wiki/File:Revolving_lottery_machine,kaitenshiki-cyusenki,japan.JPG","","",1],
+[46,"postbox","Inook2011","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0","https://commons.wikimedia.org/wiki/File:Japan_Post_Angle_Model_13_Mailbox_Sakata_Post_Office.JPG","","",0],
+[47,"koshin-tower","小池 隆","CC BY 3.0","https://creativecommons.org/licenses/by/3.0","https://commons.wikimedia.org/wiki/File:%E5%BA%9A%E7%94%B3%E5%A1%94%EF%BC%88%E9%9D%92%E5%B1%B1%E5%96%84%E5%85%89%E5%AF%BA%EF%BC%89.jpg","","",1]
+];
+/* 問題ごとの例外。PQ：別の写真を使う（0は出さない）。LATE：写真で答えが分かるので、答えたあとだけ出す */
+const PQ={67:0,69:'signal-tall',70:0},LATE=[10,59,60,69,78,92,93,100];
+const photo=i=>{const k=PQ[i+1];return k===0?null:PH.find(p=>k?p[1]==k:p[0]==li(Q[i].it)+1)};
+const phImg=(p,alt)=>`<img src="images/photos/${p[1]}.webp" alt="${esc(alt)}" loading="lazy"${p[8]?' class="all"':''}>`;
+const cred=p=>`${p[6]?t(p[6]+'。',p[7]+'. '):''}<a href="${p[5]}" target="_blank" rel="noopener">${t('写真：','Photo: ')}${esc(p[2]||'Wikimedia Commons')}</a> ${p[4]?`<a href="${p[4]}" target="_blank" rel="noopener">${p[3]}</a>`:t('パブリックドメイン','Public domain')}`;
+const big=(p,alt)=>`<button class="phb" data-big="${p[1]}" aria-label="${esc(t('写真を大きく見る：','Enlarge the photo: ')+alt)}">${phImg(p,alt)}</button>`;
+
 /* 絵は images/ の中のSVG画像。答えの絵は images/answers/（番号は問題の番号、#en で英語の札になる） */
 const pic=q=>`<img class="pic" src="images/${q.p}.svg" alt="" width="320" height="200" loading="lazy">`;
 const ansSrc=i=>`images/answers/${String(i+1).padStart(3,'0')}.svg${S.en?'#en':''}`;
-const picA=i=>`<img class="pic" src="${ansSrc(i)}" alt="${esc(opt(i,0))}" width="320" height="200">`;
+/* 答えの絵が届くまでは、下に元の絵を見せておく（白くならないように） */
+const picA=i=>`<img class="pic" style="background:url(images/${Q[i].p}.svg) center/cover" src="${ansSrc(i)}" alt="${esc(opt(i,0))}" width="320" height="200">`;
 
 /* 状態 */
 /* ans：0=正解を選んだ、1〜3=はずれ、4=自分で考えて合っていた、5=違っていた */
@@ -508,7 +562,7 @@ const now=new Date,D=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.ge
 /* 部品 */
 const card=i=>`<a href="#q${i+1}">${pic(Q[i])}<span class="chip">${star(Q[i].lv)}${lv(Q[i].lv)}</span><p>${esc(qt(i))}</p><small>${ct(Q[i].it[2])}<b>${mark(i)}</b></small></a>`;
 const row=i=>`<li><a href="#q${i+1}">${pic(Q[i])}<span>${esc(qt(i))}<small>${ct(Q[i].it[2])}${done(i)?t('・',' / ')+mark(i):''}</small></span></a></li>`;
-const zk=x=>{const i=all.find(k=>Q[k].it==x),e=EL[li(x)];return`<article>${pic(Q[i])}<div><p class="lk">${esc(t(x[1],e[1]))}</p><h3>${esc(t(x[0],e[0]))}</h3></div><p class="d">${esc(t(x[3],e[2]))}</p><p class="m"><a href="#q${i+1}">${t('問題を解く','Try the question')}</a><a href="${x[4]}" target="_blank" rel="noopener">${t('出典：','Source: ')}${esc(src(x[5]))}</a></p></article>`};
+const zk=x=>{const i=all.find(k=>Q[k].it==x),e=EL[li(x)],p=PH.find(p=>p[0]==li(x)+1);return`<article${p?' class="wp"':''}>${pic(Q[i])}<div><p class="lk">${esc(t(x[1],e[1]))}</p><h3>${esc(t(x[0],e[0]))}</h3></div>${p?big(p,t(x[0],e[0])):''}<p class="d">${esc(t(x[3],e[2]))}</p><p class="m"><a href="#q${i+1}">${t('問題を解く','Try the question')}</a><a href="${x[4]}" target="_blank" rel="noopener">${t('出典：','Source: ')}${esc(src(x[5]))}</a>${p?`<span>${cred(p)}</span>`:''}</p></article>`};
 const cards=(box,ids,k)=>{const n=pages[k]||STEP;$(box).innerHTML=ids.slice(0,n).map(card).join('');const b=$(box).nextElementSibling;b.hidden=ids.length<=n;b.firstElementChild.dataset.more=k};
 /* 答える欄：四択 または 自分で考える */
 const body=(i,ids,back)=>{const a=S.ans[i],d=a!==null,n=next(ids,i),memo=(S.memo[i]||'').trim();
@@ -520,7 +574,8 @@ const body=(i,ids,back)=>{const a=S.ans[i],d=a!==null,n=next(ids,i),memo=(S.memo
 
 /* 画面 */
 const box=(i,ids,back,h)=>{const q=Q[i];new Image().src=ansSrc(i); /* 答えの絵を先に読んでおく */
- return`<div>${done(i)||seen===i?picA(i):pic(q)}<div class="t"><div class="meta"><span class="chip">${star(q.lv)}${lv(q.lv)}</span>${ct(q.it[2])}</div><${h} tabindex="-1">${esc(qt(i))}</${h}></div></div><div class="a">${body(i,ids,back)}</div>`};
+ const p=photo(i),A=done(i)||seen===i,x=L[li(q.it)];
+ return`<div><div class="pw">${A?picA(i):pic(q)}${p&&!A&&!LATE.includes(i+1)?`<button class="phs" data-ph="${p[1]}" data-alt="${esc(t(x[1],EL[li(x)][1]))}" aria-pressed="false">${t('写真を見る','See a photo')}</button>`:''}</div><div class="t"><div class="meta"><span class="chip">${star(q.lv)}${lv(q.lv)}</span>${ct(q.it[2])}</div><${h} tabindex="-1">${esc(qt(i))}</${h}></div>${p&&A?`<figure class="phf">${big(p,nm(i))}<figcaption>${cred(p)}</figcaption></figure>`:''}</div><div class="a">${body(i,ids,back)}</div>`};
 const day=()=>{const i=D%Q.length,k='lv'+(Q[i].lv+1);$('#day').innerHTML=box(i,set(k).ids,k,'h2')};
 const allq=()=>{$('#tgl').textContent=open?t('閉じる','Close'):t('問題を開く','Open the list');$('#tgl').setAttribute('aria-expanded',open);cards('#allc',open?LV.flatMap((_,l)=>set('lv'+(l+1)).ids):[],'all')};
 const home=()=>{
@@ -565,13 +620,14 @@ about:{title:['このサイトについて','About this site'],body:()=>[
 ['このサイト','This site','<p>街で毎日見ているのに、名前も理由も知らないものを、クイズと図鑑で紹介するサイトです。無料で、会員登録なしで使えます。</p><p>個人で運営しています。広告、アフィリエイト、有料のサービスはなく、収益を得る目的はありません。</p>','<p>A quiz and picture guide to things you see every day in Japanese towns without knowing their names or reasons. It is free, and you do not need an account.</p><p>It is a personal project. There are no ads, affiliate links or paid services, and it is not run for profit.</p>'],
 ['運営者と問い合わせ先','Who runs it and how to get in touch',`<ul><li>運営者：${fill('owner')}</li><li>問い合わせ先：${fill('contact')}</li></ul><p>まちがいを見つけたら、問題の番号と一緒に教えてください。確かめて直します。</p>`,`<ul><li>Run by: ${fill('owner')}</li><li>Contact: ${fill('contact')}</li></ul><p>If you find a mistake, please tell us with the question number. We will check it and fix it.</p>`],
 ['内容の正確さ','Accuracy','<p>内容は、官公庁や会社の資料、ニュースサイトの記事などをもとに書き、出典をつけています。それでも、まちがいや古い情報が残っていることがあります。基準や設置のしかたは、地域や時期でも変わります。工事、防災、法律などの判断には使わず、公式の資料を確かめてください。</p><p>このサイトを使って起きた損害について、運営者は、わざと、または大きな不注意で起こした場合を除き、責任を負いません。</p>','<p>The content is based on public documents, company documents and news articles, and each entry links to its source. Mistakes or old information may still remain, and rules and designs differ by area and over time. Do not rely on this site for decisions on construction, disaster safety or law. Please check official documents.</p><p>The operator is not liable for damage caused by using this site, except where it is caused on purpose or by gross negligence.</p>'],
+['写真','Photos',`<p>実際の写真は、Wikimedia Commonsで公開されているものを、切り抜きと縮小だけして使っています。写真ごとに作者とライセンスを書いています。写真を使うときは、このサイトではなく、それぞれのライセンスに従ってください。切り抜いた写真にも、元と同じライセンスが付きます。</p><details><summary>写真の一覧（${PH.length}枚）</summary><ul>${PH.map(p=>`<li>${esc(L[p[0]-1][0])}：${cred(p)}</li>`).join('')}</ul></details>`,`<p>The photos come from Wikimedia Commons and have only been cropped and resized. Each one shows its author and licence. If you reuse a photo, please follow that licence. The cropped versions carry the same licence as the originals.</p><details><summary>List of photos (${PH.length})</summary><ul>${PH.map(p=>`<li>${esc(EL[p[0]-1][0])}: ${cred(p)}</li>`).join('')}</ul></details>`],
 ['街で探すときのお願い','When you look for these things outside','<ul><li>車道に出たり、立ち止まって道をふさいだりしないでください。</li><li>電柱、信号、マンホール、消防の設備には、さわったり登ったりしないでください。</li><li>人の家や建物の敷地には入らず、写真に人や表札が写らないよう気をつけてください。</li></ul>','<ul><li>Do not step into the road or block the way.</li><li>Do not touch or climb poles, signals, manhole covers or fire equipment.</li><li>Do not enter private land, and take care not to photograph people or nameplates.</li></ul>'],
 ['出典との関係','Our relationship with the sources','<p>出典の官公庁、会社、メディアは、このサイトの運営や監修にはかかわっていません。会社名や商品名は、それぞれの持ち主のものです。リンク先の内容は、リンク先の運営者が管理しています。</p>','<p>The public offices, companies and media listed as sources do not run, review or endorse this site. Company and product names belong to their owners. Linked pages are managed by their own operators.</p>']]},
 privacy:{title:['プライバシーポリシー','Privacy policy'],body:()=>[
 ['集めない情報','What we do not collect','<p>このサイトには、会員登録も、運営者へ情報を送る入力フォームもありません。名前、メールアドレス、住所などを入力してもらうことはありません。アクセス解析、広告、Cookieも使っていません。</p>','<p>This site has no accounts and no forms to send. We never ask for your name, email or address. We do not use analytics, ads or cookies.</p>'],
 ['あなたのブラウザに残る情報','What stays in your browser','<p>続きから遊べるように、次の情報を、あなたのブラウザの中（localStorage）に保存します。運営者には送られず、運営者が見ることもできません。</p><ul><li>どの問題に、どう答えたか</li><li>「自分で考える」で書いた答え</li><li>検索した言葉</li><li>選んだ言語、答え方、最後に見た一覧</li></ul><p>下のボタンか、ブラウザの「サイトデータの削除」で、いつでも消せます。</p><p><button class="btn" id="wipe" type="button">このブラウザの記録を消す</button></p>','<p>So that you can pick up where you left off, the following is saved inside your browser (localStorage). It is not sent to us, and we cannot see it.</p><ul><li>Which questions you answered, and how</li><li>Answers you wrote in "Think it out"</li><li>The word you searched for</li><li>Your language, answer style and the last list you opened</li></ul><p>You can delete it at any time with the button below, or by clearing site data in your browser.</p><p><button class="btn" id="wipe" type="button">Delete the records in this browser</button></p>'],
 ['サイトを置いているサービスの記録','Records kept by the hosting service',`<p>このサイトは、次のサービスを使って公開しています：${fill('host')}</p><p>ページを表示するとき、このサービスに、IPアドレス、ブラウザの種類、見たページ、日時などが届き、サイトを表示し、不正なアクセスを防ぐために記録されることがあります。扱い方は、上のリンク先のプライバシーポリシー（英語）で決められています。</p>`,`<p>This site is published with: ${fill('host')}</p><p>When you open a page, this service receives your IP address, browser type, the page you opened, the time and so on. It may record them to deliver the site and to stop abuse, under its own privacy policy (linked above).</p>`],
-['ほかの会社への送信','Sending data to other companies','<p>このサイトのプログラムが、あなたの情報をほかの会社へ送ることはありません。フォントもサイトの中に置いています。</p><p>これからアクセス解析などを使うときは、使い始める前に、送る情報、送り先、目的をこのページに書きます。</p>','<p>The code of this site does not send your information to other companies. The font is also stored inside the site.</p><p>If we start to use analytics or a similar service, we will first list on this page what is sent, to whom, and why.</p>'],
+['ほかの会社への送信','Sending data to other companies','<p>このサイトのプログラムが、あなたの情報をほかの会社へ送ることはありません。フォントも写真もサイトの中に置いています。</p><p>これからアクセス解析などを使うときは、使い始める前に、送る情報、送り先、目的をこのページに書きます。</p>','<p>The code of this site does not send your information to other companies. The font and photos are also stored inside the site.</p><p>If we start to use analytics or a similar service, we will first list on this page what is sent, to whom, and why.</p>'],
 ['出典へのリンク','Links to sources','<p>出典のリンクを開くと、リンク先のサイトのルールで情報が扱われます。</p>','<p>When you open a source link, your information is handled under the rules of that site.</p>'],
 ['問い合わせでもらった情報','Information you send when you contact us','<p>連絡をもらったときの名前、メールアドレス、内容は、返事をすることと、サイトを直すことだけに使います。法律で求められた場合を除き、ほかの人に渡しません。自分の情報を見たい、直したい、消したいときは、問い合わせ先へ連絡してください。</p>','<p>If you contact us, we use your name, email and message only to reply and to improve the site. We do not pass them to others unless the law requires it. To see, correct or delete your information, please contact us.</p>'],
 ['運営者と変更','Operator and changes',`<ul><li>運営者：${fill('owner')}</li><li>問い合わせ先：${fill('contact')}</li><li>制定日：${fill('since')}</li></ul><p>内容を変えるときは、このページに変えた日と新しい内容を書きます。</p>`,`<ul><li>Run by: ${fill('owner')}</li><li>Contact: ${fill('contact')}</li><li>In effect from: ${fill('since')}</li></ul><p>When we change this policy, we will put the date and the new text on this page.</p>`]]}
@@ -586,7 +642,7 @@ const route=e=>{const k=location.hash.slice(1),m=/^q(\d+)$/.exec(k),i=m&&Q[m[1]-
  v=='quiz'?quiz(i):v=='list'?list(k):v=='home'?home():v=='page'?page(k):0;
  const c=v=='quiz'?'cat'+(CT.indexOf(Q[i].it[2])+1):v=='home'?'home':k;for(const a of document.querySelectorAll('#nav a'))a.toggleAttribute('aria-current',a.hash=='#'+c);
  if(e){scrollTo(0,link?0:Y[k]||0);if(link)$('#v-'+v+' h1')?.focus({preventScroll:true})}link=false};
-addEventListener('hashchange',route);addEventListener('scroll',()=>{if(location.hash.slice(1)==cur)Y[cur]=scrollY},{passive:true});
+addEventListener('hashchange',()=>$('#big').close());addEventListener('hashchange',route);addEventListener('scroll',()=>{if(location.hash.slice(1)==cur)Y[cur]=scrollY},{passive:true});
 
 /* 答えのあと：スマホでは変わった絵へ、広い画面では次のボタンが見えるところへ動かす */
 const look=(w,g)=>{const p=$(w+' .pic');if(innerWidth<=600){if(p.getBoundingClientRect().top<0)p.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}else g?.scrollIntoView({block:'nearest'})};
@@ -597,6 +653,9 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),b
  if(!b)return;const d=b.dataset;
  if(d.o){const i=+d.i;S.ans[i]=+d.o;seen=null;save();const w=redraw(b,i),g=$(w+' .go');g.focus({preventScroll:true});look(w,g)}
  else if(d.show){const i=seen=+d.show,w=redraw(b,i);$(w+' .big').focus({preventScroll:true});look(w)}
+ else if(d.ph){const w=b.parentNode,on=b.getAttribute('aria-pressed')!='true';if(on&&!w.querySelector('.ph')){const p=PH.find(p=>p[1]==d.ph);b.insertAdjacentHTML('beforebegin',`<img class="ph${p[8]?' all':''}" src="images/photos/${d.ph}.webp" alt="${esc(d.alt)}"><small class="phc">${t('写真：','Photo: ')}${esc(p[2]||'Wikimedia Commons')} ${p[4]?p[3]:''}</small>`)};w.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?t('絵に戻す','Back to the drawing'):t('写真を見る','See a photo')}
+ else if(d.big){const p=PH.find(p=>p[1]==d.big),g=$('#big');g.innerHTML=`<figure>${phImg(p,b.firstElementChild.alt)}<figcaption>${cred(p)}<button class="btn" data-close>${t('閉じる','Close')}</button></figcaption></figure>`;g.showModal()}
+ else if('close' in d)$('#big').close();
  else if(d.redo){const i=+d.redo;S.ans[i]=null;delete S.memo[i];O[i]=mix([0,1,2,3]);seen=null;save();const w=redraw(b,i);$(w+' .a button,'+w+' .a textarea').focus({preventScroll:true})}
  else if(d.think){S.think=d.think=='1';seen=null;save();frame();route()}
  else if(b.id=='lang'){S.en=!S.en;save();frame();route()}
@@ -605,6 +664,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),b
  else if(b.id=='wipe'){if(!d.sure){d.sure=1;b.textContent=t('本当に消す（元に戻せません）','Really delete (cannot be undone)')}else{try{localStorage.removeItem('machi-are')}catch(e){}S={...S,ans:Q.map(()=>null),ctx:'',find:'',memo:{}};seen=null;$('#find').value='';b.disabled=true;b.textContent=t('消しました','Deleted')}}
  else if(b.id=='tgl'){open=!open;delete pages.all;allq()}
  else if(b.id=='rnd'){const f=all.filter(i=>!done(i)),p=f.length?f:all;link=true;S.ctx='';location.hash='q'+(p[Math.random()*p.length|0]+1)}});
+$('#big').addEventListener('click',e=>{if(e.target.id=='big')e.target.close()});
 $('#find').addEventListener('input',e=>{S.find=e.target.value;save();if(cur=='search')list('search');else location.hash='search'});
 
 const start=d=>{let o=d&&d.ans?d:null;if(!o)try{o=JSON.parse(localStorage.getItem('machi-are'))}catch(e){}
