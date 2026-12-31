@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>Quiz: 街のアレ</title>
+<meta name="claude:search" content="街なかで毎日見るのに名前や理由を知らないものを集めた、日本語のクイズサイト。青い見出しの帯と黄色い「今日の1問」の下に、難易度別の一覧、場所別の入口、絵つきの図鑑が並ぶ。100問に四択か、自分で考えて答えを確かめる方式で挑戦でき、日本語と英語を切り替えられる。Quiz about everyday street objects in Japan, in Japanese and English.雑学クイズ、街歩き図鑑、クイズメディア風。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="毎日見ているのに、名前も理由も知らない「街のアレ」。電柱、マンホール、信号など47種類を100問のクイズと図鑑で紹介します。">
+<meta property="og:title" content="Quiz: 街のアレ">
+<meta property="og:description" content="毎日見ているのに、名前も理由も知らないものを100問のクイズで。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231b2530' d='M0 0h32v32H0z'/%3E%3Ccircle cx='6.500' cy='16' r='4' fill='%2319b39b'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23f9c322'/%3E%3Ccircle cx='25.500' cy='16' r='4' fill='%23ef5547'/%3E%3C/svg%3E">
+<style>
+/* LINE Seed JP（c）LY Corporation、SIL Open Font License 1.1。使う文字だけに絞ってある（fonts/OFL.txt） */
+@font-face{font-family:"LINE Seed JP";font-weight:400;font-display:swap;src:url(fonts/line-seed-jp-400.woff2) format("woff2")}
+@font-face{font-family:"LINE Seed JP";font-weight:700;font-display:swap;src:url(fonts/line-seed-jp-700.woff2) format("woff2")}
+:root{--ink:#1b2530;--sub:#56626e;--line:#cfd6dc;--blue:#1f5fbf;--g:#0b7f6e;--y:#f9c322;--r:#cf3a2d;--pale:#f3f5f7}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:400 16px/1.7 "LINE Seed JP","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1,h2,h3{font-weight:700;line-height:1.4;word-break:auto-phrase}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.in{max-width:1200px;margin-inline:auto;padding-inline:20px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:4px 20px;border:2px solid var(--ink);background:#fff;font-weight:700;text-decoration:none;white-space:nowrap}.btn:hover{background:var(--ink);color:#fff}
+.btn.k{background:var(--ink);color:#fff}.btn.k:hover{background:var(--blue);border-color:var(--blue)}
+.pic{display:block;width:100%;aspect-ratio:16/10;background:#cbe6f7}
+/* 緑と赤は「正解・不正解」だけに使う。難易度は★の数で示す */
+.st{font-style:normal;font-weight:400;letter-spacing:.04em;color:#ffd21f;margin-right:.45em;white-space:nowrap}
+.chip{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:13px;line-height:1.5;padding:2px 9px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{background:var(--blue);color:#fff}.bar :focus-visible{outline-color:#fff}
+.bar .in{display:flex;align-items:center;gap:12px 28px;min-height:84px;flex-wrap:wrap;padding-block:14px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;white-space:nowrap;font-weight:700;font-size:28px;line-height:1.2}
+.logo i{display:flex;gap:4px;background:var(--ink);padding:7px 8px}.logo i b{width:12px;height:12px;border-radius:50%;background:#19b39b}.logo i b+b{background:var(--y)}.logo i b+b+b{background:#ef5547}
+#lang{background:none;color:#fff;border-color:#fff;margin-left:0}#lang:hover{background:#fff;color:var(--ink)}
+#find{flex:1 1 240px;max-width:460px;min-height:46px;padding:0 14px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-size:16px}
+.bar #rnd{margin-left:auto;background:var(--y);color:var(--ink)}.bar #rnd:hover{background:#fff}
+.nav{border-block:4px solid var(--ink);border-bottom:1px solid var(--line);overflow-x:auto;background:#fff}
+.nav .in{display:flex;gap:4px 26px}
+.nav a{flex:none;display:flex;align-items:center;min-height:52px;text-decoration:none;font-weight:700;border-bottom:4px solid transparent;border-top:4px solid transparent}
+.nav a:hover,.nav a[aria-current]{border-bottom-color:var(--blue)}.nav a small{font-weight:400;color:var(--sub);margin-left:6px;font-size:13px}
+@media(max-width:700px){.bar .in{gap:10px 14px}.logo{font-size:22px}.bar .btn{padding-inline:12px;min-height:44px}.bar .in{column-gap:10px}#find{order:3;flex-basis:100%;max-width:none}}@media(max-width:480px){.logo{font-size:18px;gap:7px}.logo i{display:none!important}.logo i{padding:6px;gap:3px}.logo i b{width:9px;height:9px}.bar .btn span{display:none}.bar .btn{font-size:14px;padding-inline:9px}}
+</style>
+<header>
+<div class="bar"><div class="in">
+<a class="logo" href="#home"><i aria-hidden="true"><b></b><b></b><b></b></i><span data-en="Quiz: Street Things">Quiz: 街のアレ</span></a>
+<input id="find" type="search" placeholder="問題と図鑑を探す（例：電柱、黄色）" data-enp="Search (e.g. pole, yellow)" aria-label="問題と図鑑を探す / Search">
+<button class="btn" id="rnd"></button><button class="btn" id="lang"></button>
+</div></div>
+<nav class="nav" aria-label="場所から探す"><div class="in" id="nav"></div></nav>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gPole"><stop offset="0" stop-color="#d9d9d4"/><stop offset=".45" stop-color="#b4b5b1"/><stop offset="1" stop-color="#7d807f"/></linearGradient>
+<linearGradient id="gMetal" x2="0" y2="1"><stop offset="0" stop-color="#f7f8f8"/><stop offset=".5" stop-color="#aeb6bb"/><stop offset="1" stop-color="#727c83"/></linearGradient>
+<linearGradient id="gGlass" x2="1" y2="1"><stop offset="0" stop-color="#a9dcf5"/><stop offset="1" stop-color="#4c93c9"/></linearGradient>
+<linearGradient id="gRail" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#eef0f0"/><stop offset=".34" stop-color="#a9b0b3"/><stop offset=".5" stop-color="#f3f5f5"/><stop offset=".72" stop-color="#eceeee"/><stop offset=".84" stop-color="#9aa2a6"/><stop offset="1" stop-color="#dfe3e4"/></linearGradient>
+<radialGradient id="gRefl"><stop offset="0" stop-color="#ffb35c"/><stop offset="1" stop-color="#f26a00"/></radialGradient>
+<linearGradient id="gSky" x2="0" y2="1"><stop offset="0" stop-color="#8fcbf0"/><stop offset="1" stop-color="#e6f4fc"/></linearGradient>
+<radialGradient id="vSky" cx=".5" cy=".5" r=".62"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#e3f3fc"/><stop offset="1" stop-color="#8cc6ea"/></radialGradient><radialGradient id="vRoad" cx=".5" cy=".5" r=".62"><stop offset="0" stop-color="#707a83"/><stop offset="1" stop-color="#363e46"/></radialGradient><radialGradient id="vPave" cx=".5" cy=".5" r=".62"><stop offset="0" stop-color="#f4f1e8"/><stop offset="1" stop-color="#bfb9aa"/></radialGradient><radialGradient id="vWall" cx=".5" cy=".5" r=".62"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#d9cfb8"/></radialGradient><radialGradient id="vConc" cx=".5" cy=".5" r=".62"><stop offset="0" stop-color="#e9e6dc"/><stop offset="1" stop-color="#aaa598"/></radialGradient>
+<g id="town" fill="#7fb6d9" opacity=".3"><path d="M0 110h30v26h30v-52h40v60h120v-46h34v28h30v-52h36v130H0z"/></g>
+<clipPath id="cpT"><path d="M112 26h96v148h-96z"/></clipPath><clipPath id="cpS"><path d="M122 36h76v128h-76z"/></clipPath>
+<filter id="ol" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="2.2" result="d"/><feFlood flood-color="#1b2530"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
+
+<style>
+.day{background:var(--y);border-bottom:4px solid var(--ink);padding-block:26px 34px}
+.day .hd,.sec .hd{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.day h1{font-size:clamp(24px,3.2vw,32px)}.day .hd p{font-size:15px}.day .hd{align-items:center}.day .hd .seg{margin-left:auto}
+.dbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff;border:3px solid var(--ink)}.day .dbox{margin-top:14px}
+.dbox .pic{border-bottom:3px solid var(--ink)}.dbox .t{padding:14px 20px 18px}.dbox .a{border-left:3px solid var(--ink);padding:20px;display:flex;flex-direction:column}
+.dbox .meta{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--sub)}.dbox h1,.dbox h2{font-size:clamp(20px,2.3vw,26px);margin-top:6px}
+.dbox .opts:only-child{flex:1;grid-auto-rows:1fr}.dbox .opts:only-child button{font-weight:700;font-size:17px}
+.opts{display:grid;gap:8px}
+.opts button{min-height:50px;padding:8px 14px;text-align:left;background:#fff;border:2px solid var(--ink);line-height:1.5;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.opts button:enabled:hover{background:var(--ink);color:#fff}.opts button:disabled{cursor:default;color:var(--sub);border-color:var(--line)}
+.opts b{flex:none}.opts button.o{background:#dff3ef;border-color:var(--g);color:var(--ink)}.opts .o b{color:#07594d}.opts button.x{background:#fbe5e2;border-color:var(--r);color:var(--ink)}.opts .x b{color:#9d2419}
+
+.seg{display:inline-flex;border:2px solid var(--ink);background:#fff}.seg button{min-height:42px;border:0;background:none;padding:2px 14px;font-weight:700;font-size:15px;white-space:nowrap}.seg button+button{border-left:2px solid var(--ink)}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.think{flex:1;display:flex;flex-direction:column;gap:10px}.think label{font-weight:700}.think small{font-weight:400;color:var(--sub);font-size:14px}.think textarea{flex:1;min-height:110px;width:100%;border:2px solid var(--ink);padding:10px 12px;font:inherit;font-size:17px;resize:vertical;background:#fff;color:var(--ink)}
+.res .lab{font-size:14px;color:var(--sub)}.res .big{font-size:22px;font-weight:700;line-height:1.5;border-left:0;background:#dff3ef;border:2px solid var(--g);padding:10px 14px;margin:4px 0 14px}.res .big:focus{outline:none}.res .me{border:2px solid var(--line);padding:8px 14px;margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.ok{color:#07594d}.ng{color:#9d2419}
+.exp{border-top:2px solid var(--ink);margin-top:20px;padding-top:14px}.exp h3{font-size:20px}.exp p{margin-top:4px}.exp .src{font-size:14px;color:var(--sub)}.exp .btn{margin-top:14px}
+.sec{padding-top:46px}.sec .hd{border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:20px}.sec .hd h2{font-size:clamp(21px,2.6vw,27px)}.sec .hd p{color:var(--sub);font-size:15px}.sec .hd a{margin-left:auto;font-weight:700;font-size:15px;text-underline-offset:4px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.col{border:2px solid var(--ink);display:flex;flex-direction:column}
+.col header{background:var(--blue);color:#fff;padding:14px 16px 16px;border-bottom:2px solid var(--ink)}
+.col header div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.col h3{font-size:24px}.col header span{font-size:14px;flex:none}.col header span b{font-size:30px;line-height:1}
+.prog{height:10px;background:#fff;border:2px solid var(--ink);margin-top:10px}.prog i{display:block;height:100%;background:var(--ink)}
+.col .rows{flex:1;display:grid}.col .rows li:last-child a{border-bottom:0}.col .rows a{height:100%}
+.rows a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:700;font-size:15px;line-height:1.5;word-break:auto-phrase}
+.rows a:hover{background:var(--pale)}.rows small{display:block;font-weight:400;font-size:13px;color:var(--sub)}
+.col footer{border-top:2px solid var(--ink);display:grid;grid-template-columns:1fr 1fr;margin-top:auto}.col footer a{display:grid;place-items:center;min-height:50px;font-weight:700;text-decoration:none}.col footer a:hover{background:var(--ink);color:#fff}.col footer a+a{border-left:2px solid var(--ink)}
+.cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.cats a{border:2px solid var(--ink);text-decoration:none;display:block}.cats a div{border-top:2px solid var(--ink);padding:8px 10px;font-weight:700;line-height:1.4}.cats a:hover div{background:var(--ink);color:#fff}.cats small{display:block;font-weight:400;font-size:13px}
+.zk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px}
+.zk article{display:grid;grid-template-columns:128px minmax(0,1fr);gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line);align-content:start}
+.zk .pic{border:1px solid var(--ink)}.zk h3{font-size:18px}.zk .lk{font-size:14px;color:var(--sub);line-height:1.5}.zk .d{grid-column:1/-1;font-size:15px}.zk .m{grid-column:1/-1;font-size:14px;color:var(--sub);display:flex;gap:4px 16px;flex-wrap:wrap}.zk .m a:first-child{color:var(--blue);font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:20px}
+.cards a{border:2px solid var(--ink);text-decoration:none;display:flex;flex-direction:column;position:relative}
+.cards .pic{border-bottom:2px solid var(--ink)}.cards .chip{position:absolute;left:0;top:0;border:solid var(--ink);border-width:0 2px 2px 0}
+.cards p{font-weight:700;line-height:1.5;padding:10px 12px 4px;word-break:auto-phrase}.cards a:hover p{text-decoration:underline;text-underline-offset:4px}
+.cards small{margin-top:auto;padding:0 12px 10px;font-size:13px;color:var(--sub);display:flex;justify-content:space-between}.cards small b{color:var(--ink)}
+.mid{display:flex;justify-content:center;gap:12px;margin-top:24px}
+#all{border-top:4px solid var(--ink);margin-top:56px;padding-top:20px}#all .hd{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-bottom:20px}#all h2{font-size:clamp(21px,2.6vw,27px)}#all .hd p{color:var(--sub);font-size:15px}#all .hd .btn{margin-left:auto}
+@media(max-width:1040px){.cols{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(3,minmax(0,1fr))}.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dbox{grid-template-columns:minmax(0,1fr)}.dbox .a{border-left:0;border-top:3px solid var(--ink);padding:16px}.dbox .t{padding:12px 16px 14px}}
+@media(max-width:700px){.rows{grid-template-columns:minmax(0,1fr)}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.sec{padding-top:38px}}
+</style>
+<main>
+<div id="v-home">
+<section class="day"><div class="in"><div class="hd"><h1 data-en="Question of the day">今日の1問</h1><p id="date"></p><div class="seg" data-seg></div></div><div class="stage"><svg class="town" viewBox="0 0 1600 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g fill="#a04600" opacity=".2"><path d="M0 130V74h54V56h70v30h40V66h62v24h58V78h70v18h64V84h56v14h50V70h44V48h58v26h34V34h62v40h30V56h54V26h12V14h8v12h36v44h44V44h70v28h36V58h62v-18h50v40h48V68h70v22h56V76h64v-22h60v32h44V62h50v20h30v48z"/></g>
+<g fill="#8a3a00" opacity=".5">
+<path d="M66 130l1.500-104h5l1.500 104zM48 36h44v4h-44zM53 48h34v3.500h-34z"/><path d="M75 56h12v20h-12z"/><path d="M416 130l1.500-92h5l1.500 92zM398 48h44v4h-44zM403 60h34v3.500h-34z"/><path d="M425 68h12v20h-12z"/><path d="M664 130l1.500-112h5l1.500 112zM646 28h44v4h-44zM651 40h34v3.500h-34z"/><path d="M673 48h12v20h-12z"/><path d="M1062 130l1.500-112h5l1.500 112zM1044 28h44v4h-44zM1049 40h34v3.500h-34z"/><path d="M1071 48h12v20h-12z"/><path d="M1416 130l1.500-96h5l1.500 96zM1398 44h44v4h-44zM1403 56h34v3.500h-34z"/><path d="M1425 64h12v20h-12z"/><path d="M1576 130l1.500-104h5l1.500 104zM1558 36h44v4h-44zM1563 48h34v3.500h-34z"/><path d="M1585 56h12v20h-12z"/><path d="M-140 40Q-45.0 54.0 50 36M-100 40Q-5.0 54.0 90 36M-120 52Q-25.0 66.0 70 48M50 36Q225.0 58.0 400 48M90 36Q265.0 58.0 440 48M70 48Q245.0 70.0 420 60M400 48Q524.0 54.0 648 28M440 48Q564.0 54.0 688 28M420 60Q544.0 66.0 668 40M648 28Q847.0 44.0 1046 28M688 28Q887.0 44.0 1086 28M668 40Q867.0 56.0 1066 40M1046 28Q1223.0 52.0 1400 44M1086 28Q1263.0 52.0 1440 44M1066 40Q1243.0 64.0 1420 56M1400 44Q1480.0 56.0 1560 36M1440 44Q1520.0 56.0 1600 36M1420 56Q1500.0 68.0 1580 48M1560 36Q1630.0 54.0 1700 40M1600 36Q1670.0 54.0 1740 40M1580 48Q1650.0 66.0 1720 52" fill="none" stroke="#8a3a00" stroke-width="1.600"/>
+<path d="M752 130V48h5v82zM757 56h34v4h-34z"/><rect x="788" y="47" width="52" height="19" rx="9.500"/>
+<path d="M880 130V84h5v46z"/><circle cx="882.500" cy="70" r="17"/>
+<path d="M955 28l5-20 5 20zM934 40h52v4h-52zM926 60h68v4h-68z"/><path d="M955 28L968 46M965 28L952 46M952 46L971 64M968 46L949 64M949 64L975 82M971 64L945 82M945 82L979 100M975 82L941 100M941 100L984 118M979 100L936 118M955 28L936 130M965 28L984 130" fill="none" stroke="#8a3a00" stroke-width="3"/>
+<path d="M694 98h150v13H694zM702 98h5v32h-5zM764 98h5v32h-5zM828 98h5v32h-5z"/>
+<path d="M1012 88h28v30h-28zM1022 118h8v12h-8z"/>
+<path d="M1150 130V72l44-26 44 26v58zM1238 130V86h54v44z"/>
+<path d="M584 130v-22h6v22zM330 130v-20h6v20zM1340 130v-24h6v24z"/><circle cx="587" cy="96" r="20"/><circle cx="333" cy="98" r="19"/><circle cx="1343" cy="92" r="22"/>
+<path d="M160 130V84l36-22 36 22v46zM1480 130V80l30-20 30 20v50z"/>
+</g></svg><i class="under"></i><div class="dbox" id="day"></div></div></div></section>
+<div class="in">
+<section class="sec"><div class="hd"><h2 data-en="Choose by level">難易度から選ぶ</h2><p data-en="100 questions on the names and reasons behind things you see in Japanese towns">街でよく見るアレ、名前と理由を100問</p></div><div class="cols" id="cols"></div></section>
+<section class="sec tint"><div class="hd"><h2 data-en="Choose by place">場所から選ぶ</h2><p data-en="Six kinds of places to look for on a walk">歩きながら探せる、6つの場所</p></div><div class="cats" id="cats"></div></section>
+<section class="sec"><div class="hd"><h2 data-en="From the guide">図鑑から</h2><p data-en="Six new picks every day">毎日6つずつ入れ替わります</p><a href="#zukan" data-en="See all 47">47種類をすべて見る</a></div><div class="zk" id="pick"></div></section>
+<section id="all"><div class="hd"><h2 data-en="All questions">すべての問題</h2><p data-en="100 questions">100問</p><button class="btn" id="tgl" aria-controls="allc"></button></div><div class="cards" id="allc"></div><div class="mid"><button class="btn" data-more data-en="Show more">もっと見る</button></div></section>
+</div></div>
+
+<style>
+.crumb{font-size:14px;color:var(--sub)}.cr{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding-block:14px}.crumb a{text-underline-offset:3px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 288px;gap:32px;align-items:start}
+aside section+section{margin-top:32px}aside h2{font-size:18px;border-bottom:3px solid var(--ink);padding-bottom:6px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline}aside h2 small{font-weight:400;font-size:14px;color:var(--sub)}
+.sq{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:4px}
+.sq a{display:grid;place-items:center;min-height:36px;border:1px solid var(--line);font-size:14px;text-decoration:none}.sq a:hover{border-color:var(--ink)}
+.sq .o{background:#dff3ef;border-color:var(--g)}.sq .x{background:#fbe5e2;border-color:var(--r)}.sq a[aria-current]{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:700}
+aside .rows{display:block;border-top:0}aside .rows a{padding-inline:0}
+.ttl{background:var(--c);color:var(--t);border-bottom:4px solid var(--ink);padding-block:26px}.ttl .in{display:flex;align-items:center;gap:14px 32px;flex-wrap:wrap}.ttl h1{font-size:clamp(28px,4.4vw,42px);line-height:1.2}.ttl p b{font-size:22px}.ttl .bs{display:flex;gap:10px;margin-left:auto}.ttl .btn{color:var(--ink)}.ttl .btn.k,.ttl .btn:hover{color:#fff}
+@media(max-width:940px){.two{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.ttl .bs{margin-left:0}}
+.foot{background:var(--ink);color:#fff;margin-top:72px;padding-block:36px 28px;font-size:15px}.foot .in{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px 40px}.foot .st{color:inherit}.foot h2{font-size:20px;margin-bottom:8px}.foot h3{font-size:15px;margin-bottom:6px}.foot li a{display:inline-block;padding:3px 0;text-underline-offset:4px}.foot :focus-visible{outline-color:#fff}
+@media(max-width:700px){.foot .in{grid-template-columns:1fr 1fr}.foot .in>div:first-child{grid-column:1/-1}}
+/* 形のルール：カードは対角の2つの角だけ丸く、押すボタンと検索欄は丸く。ほかはまっすぐ */
+:root{--cut:0 18px 0 18px;--pill:99px}
+.btn,#find{border-radius:var(--pill)}
+.btn{box-shadow:0 3px 0 var(--ink)}.btn:hover{box-shadow:0 1px 0 var(--ink);transform:translateY(2px)}.btn.k,.btn.k:hover{box-shadow:none;transform:none}
+#find{padding-inline:20px}#lang,#lang:hover{box-shadow:none;transform:none}
+.seg button:focus-visible{outline-offset:-5px;outline-color:var(--blue)}
+.dbox{border-radius:0 28px 0 28px;overflow:hidden;box-shadow:0 5px 0 var(--ink)}
+.col,.cats a,.cards a{border-radius:var(--cut);overflow:hidden}
+.col{box-shadow:0 3px 0 var(--ink)}
+.cards a,.cats a{background:#fff;box-shadow:0 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}.cards a:hover,.cats a:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--ink)}
+/* 色のルール：大きな面は隣り合う色のグラデーション＋道路のしま模様。文字を読む面は白のまま */
+:root{--stripe:repeating-linear-gradient(-45deg,rgb(255 255 255/.13) 0 26px,transparent 26px 52px)}
+.bar{background:linear-gradient(100deg,#1a4fa6,#1f5fbf 45%,#1f7ad3)}
+.day{background:linear-gradient(110deg,#ffdf52,#fcc52b 50%,#f79a2a);position:relative;isolation:isolate;overflow:hidden}
+.stage{position:relative;margin-top:62px}.day .dbox{margin-top:0;position:relative}
+.town,.under{position:absolute;left:50%;width:100vw;transform:translateX(-50%);z-index:-1}
+.town{height:130px;bottom:calc(100% - 26px)}.under{top:26px;height:200vh;background:var(--stripe),linear-gradient(100deg,#f3a11b,#ea7f12)}
+.ttl{background:var(--stripe),linear-gradient(105deg,#1a4fa6,#1f5fbf 45%,#2387dc)}
+.col header{background:linear-gradient(110deg,#1f66c6,#2079d2)}.col:nth-child(2) header{background:linear-gradient(110deg,#1b4c9f,#1f63c4)}.col:nth-child(3) header{background:linear-gradient(110deg,#122a55,#1b4a9a)}
+.prog i{background:linear-gradient(90deg,#fbbd1f,#f58b1c)}
+#rnd{background:linear-gradient(180deg,#ffdc4a,#f9b41d)}
+.sec.tint{margin-top:52px;padding-block:36px 44px;background:#eaf4fc;box-shadow:0 0 0 100vmax #eaf4fc;clip-path:inset(0 -100vmax)}
+.foot{background:linear-gradient(120deg,#1b2530,#1b3358)}
+@media(max-width:600px){.dbox{border-radius:0 20px 0 20px}}
+.legal{max-width:760px;padding-block:8px 0}.legal h2{font-size:20px;border-bottom:3px solid var(--ink);padding-bottom:6px;margin:36px 0 12px}.legal p+p,.legal ul+p,.legal p+ul{margin-top:10px}.legal ul{list-style:disc;padding-left:1.4em}.legal li{padding:2px 0}
+.blank{background:#ffe98a;border:1px dashed var(--ink);padding:1px 8px;font-weight:700}
+.foot .legalnav{grid-column:1/-1;border-top:1px solid rgb(255 255 255/.3);padding-top:16px;display:flex;flex-wrap:wrap;gap:6px 24px}.legalnav a{padding:6px 0;text-underline-offset:4px}
+</style>
+<div id="v-quiz" hidden><div class="in"><div class="cr"><p class="crumb" id="crumb"></p><div class="seg" data-seg></div></div><div class="two"><div class="qm" id="qm"></div><aside id="side"></aside></div></div></div>
+<div id="v-list" hidden><div class="ttl" id="lt"></div><div class="in"><div class="sec"><div class="cards" id="lc"></div><div class="mid"><button class="btn" data-more data-en="Show more">もっと見る</button></div></div><div class="sec" id="lz"></div></div></div>
+<div id="v-zukan" hidden><div class="ttl" style="--c:var(--blue);--t:#fff"><div class="in"><h1 tabindex="-1" data-en="Guide">図鑑</h1><p data-en="47 things you see in Japanese towns, with their names, jobs and sources.">47種類の街のアレ。名前、役割、出典をまとめています。</p></div></div><div class="in" id="zall"></div></div>
+<div id="v-page" hidden><div class="ttl" style="--c:var(--blue);--t:#fff"><div class="in"><h1 tabindex="-1" id="ptitle"></h1></div></div><div class="in"><div class="legal" id="ptext"></div></div></div>
+</main>
+<footer class="foot"><div class="in">
+<div><h2 data-en="Quiz: Street Things">Quiz: 街のアレ</h2><p data-en="A quiz and picture guide to things people see every day in Japan without knowing their names or reasons. Facts come from public documents and articles, and every entry links to its source. The sources are in Japanese. Rules and designs can differ by area and over time.">毎日見ているのに名前も理由も知らないものを、クイズと図鑑で紹介しています。内容は官公庁の資料や記事をもとにし、すべてに出典をつけました。基準や設置のしかたは、地域や時期で違うことがあります。</p></div>
+<div><h3 data-en="Level">難易度</h3><ul id="fl"></ul></div><div><h3 data-en="Place">場所</h3><ul id="fc"></ul></div>
+<nav class="legalnav"><a href="#about" data-en="About this site">このサイトについて</a><a href="#privacy" data-en="Privacy policy">プライバシーポリシー</a></nav>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const K='https://kuruma-news.jp/post/',T='https://trafficnews.jp/post/',H='https://hugkum.sho.jp/';
+
+/* 図鑑データ：[名前, 見た目, 分類, 説明, 出典URL, 出典名, クイズ番号] */
+const L=[
+['袖ビーム','ガードレールの丸まった端','道路','板の部分を「ビーム」と呼び、その袖なので袖ビーム。車がぶつかったときの衝撃をやわらげる目的などがある。','https://www.walkerplus.com/article/1213427/','ウォーカープラス',2],
+['デリネーター（視線誘導標）','道ばたに並ぶ丸い反射板','道路','夜、ヘッドライトだけでは分かりにくい道の幅や曲がり方を、光の並びで知らせる。',K+'652664','くるまのニュース'],
+['風車つきデリネーター','道ばたでクルクル回る羽根','道路','羽根の内側にゴムのワイパーがあり、風で回るたびに反射板の汚れを落とす。',K+'827159/2','くるまのニュース',3],
+['車線分離標（ラバーポール）','オレンジ色のやわらかい棒','道路','道路の区分を分かりやすくする。製造元によってポストコーンなど呼び名が変わる。',K+'676410','くるまのニュース'],
+['ブリンカーライト','中央分離帯で点滅する黄色い灯','道路','分岐点や中央分離帯にぶつからないよう、点滅で注意をうながす。',H+'283497','HugKum'],
+['チャッターバー','センターラインに埋まった突起','道路','「チャッター」はガタガタ鳴るという意味。乗り上げた車に振動と音で知らせる。','https://car-me.jp/articles/19548','カーミー'],
+['キャッツアイ','光る突起','道路','反射板のついた突起。夜に白線の位置を見やすくし、はみ出しを防ぐ。','https://car-me.jp/articles/19548','カーミー'],
+['Oリングの跡','急坂にならぶドーナツ形のくぼみ','道路','すべり止め。固まる前のコンクリートに直径14cmほどの輪を並べ、あとで外して作る。',T+'80038/2','乗りものニュース',8],
+['ほうき目','コンクリートの細かいすじ','道路','大きなはけで表面にすじをつけた、すべり止めの一種。',T+'133369','乗りものニュース'],
+['グルービング','路面に刻まれた平行な溝','道路','タイヤと路面の間の水の膜を減らし、すべりを防ぐ。縦向きと横向きで得意な場所が違う。','https://young-machine.com/creator/2023/05/08/451344/','ヤングマシン'],
+['しま模様の横断歩道','昔はあった両端の縦線がない','道路','1992年に縦線のない形が加わった。水はけが良く、すべりにくく、塗り直しも楽になった。',K+'126548','くるまのニュース',5],
+['すき間の広い横断歩道','白線の本数が少ない横断歩道','道路','白線の間隔の上限が90cmに広がった。長持ちさせ、維持費を減らすねらいがある。','https://www.kanaloco.jp/news/social/article-1136029.html','神奈川新聞'],
+['「横断歩道又は自転車横断帯あり」','路面の白いひし形','道路','信号のない横断歩道が近いことを知らせる予告の印。原則として約30m手前と、さらにその手前に描く。',K+'118981','くるまのニュース',6],
+['道路反射鏡','カーブミラー','道路','認定試験に合格したものの呼び名。凸面鏡なので、車は実際より小さく、遠くに見える。','https://gazoo.com/column/daily/17/07/17/','GAZOO'],
+['横断防止柵','歩道のパイプの柵','道路','歩行者が車道を勝手に渡るのを防ぐ柵。車を受け止めるガードレールとは役割が違う。',H+'283497','HugKum'],
+['ボラード','歩道の入口に立つ短い柱','道路','車が入るのを防ぐ。もとは港で船のロープを結ぶ柱の名前。','https://www.walkerplus.com/article/1213427/','ウォーカープラス'],
+['線状ブロック','線がならぶ点字ブロック','足もと','進む方向を示す。点字ブロックの正式名称は「視覚障害者誘導用ブロック」。','https://www.city.ota.tokyo.jp/seikatsu/fukushi/shougai/mizikana_kaishoho/motto/braile-block.html','大田区'],
+['点状ブロック','丸い点がならぶ点字ブロック','足もと','階段や横断歩道の手前で注意を伝える。黄色が多いのは、弱視の人が見分けやすいから。','https://www.pref.saitama.lg.jp/a0601/kokoronobf/tactilegroundsurfaceindicators.html','埼玉県'],
+['エスコートライン','横断歩道の中にある点々の帯','足もと','視覚に障害のある人が、横断歩道をまっすぐ渡れるようにする。','https://www.cbr.mlit.go.jp/chugi/barrierfree/m5/pdf/i_07.pdf','国土交通省 中部地方整備局'],
+['丸いマンホールのふた','なぜ四角くないのか','足もと','円はどの向きでも幅が同じなので、ずれても穴に落ちない。転がして運べる利点もある。',T+'654327','乗りものニュース'],
+['マンホールの模様','ふたの細かいでこぼこ','足もと','飾りだけではなく、すべりを防ぐ役目がある。東京都はイチョウやユリカモメの模様を使う。',K+'164948/2','くるまのニュース'],
+['ハンドホール','マンホールに似た四角いふた','足もと','電気や通信ケーブルの点検口。人は入らず、手だけを入れて作業する。',H+'283497','HugKum'],
+['親子マンホール','大きなふたの中に小さなふた','足もと','人が出入りする小さなふたと、大型の機械を入れる大きなふたの組み合わせ。',H+'283497','HugKum'],
+['境界標','地面の矢印や十字の印','足もと','土地の境目を示す。矢印の先や十字の中心が、境界の点になる。',H+'283497','HugKum'],
+['地下鉄の換気口','歩道にある金属の格子','足もと','電車が通るときの風の力で、地下の空気を入れ替える。',H+'283527','HugKum'],
+['信号の赤の位置','横型は右、縦型は上','信号','左側通行の日本では、道路の中央に近い右側のほうが街路樹などで隠れにくいという考え方から。',T+'128271','乗りものニュース',9],
+['縦型の信号機','雪国に多い縦ならび','信号','上に雪が積もる面積を小さくして、見えにくくなることや重みで壊れることを防ぐ。','https://car-me.jp/articles/14837','カーミー'],
+['薄型フラット信号機','ひさしのない薄い信号','信号','軽くて強風に強い。一方で熱が少なく、張りついた雪が溶けにくい弱点がある。',K+'555653/2','くるまのニュース'],
+['支線ガード','電柱の横の、斜めの黄色いカバー','電柱・電線','電柱を支えるワイヤー「支線」をおおう。細くて丈夫なワイヤーに人や車がぶつかると危ないため。',K+'480052/2','くるまのニュース',4],
+['電柱標識板','電柱に巻かれた黄色と黒のしま','電柱・電線','電柱の位置を昼も夜も目立たせる。黄色い部分は光を反射する。',K+'480052','くるまのニュース'],
+['張り紙防止シート','電柱に巻かれたデコボコのシート','電柱・電線','表面のでこぼこで張り紙をつきにくくする。1967年に発売された製品が今も使われている。','https://newswitch.jp/p/15511','ニュースイッチ',7],
+['足場ボルト','電柱から左右に出ている棒','電柱・電線','作業する人が登るための足場。電力会社の仕様書にもこの名前で載っている。','https://www.tepco.co.jp/about/procurement/invited/supplier/pdf/dst_stepbolt_6E-004-j.pdf','東京電力パワーグリッド'],
+['電柱番号札','電柱の小さな札','電柱・電線','電柱の持ち主が分かる。東京電力とNTT東日本の札が2枚あるときは、下の札が所有者。','https://www.ntt-east.co.jp/chiba/pdf/miwakekata.pdf','NTT東日本'],
+['スパイラル状のハンガー','電線に巻きついたらせん','電柱・電線','先に張ったらせんの中へ、あとから通信線を通して束ねるための部材。','https://www4.tepco.co.jp/pg/consignment/pole/pdf/sank20-j.pdf','東京電力パワーグリッド'],
+['球形標示物','送電線についた大きな玉','電柱・電線','飛行機やヘリコプターに電線の場所を知らせる。直径50cm以上で、赤と白などを交互につける。','https://www.mlit.go.jp/chosahokoku/hyoushiki/images/03.pdf','国土交通省'],
+['昼間障害標識','赤と白にぬり分けた鉄塔や煙突','電柱・電線','昼に飛行機から見えにくい、高さ60m以上の鉄塔などにつける目印。航空法で決まっている。','https://www.mlit.go.jp/chosahokoku/hyoushiki/images/05.pdf','国土交通省'],
+['消防隊進入口の標識','ビルの窓の赤い逆三角形','建物','火災のとき、消防隊が外から入る窓の目印。主に3階以上の窓に貼られている。','https://yomuno.jp/posts/124440','ヨムーノ',1],
+['非常用進入口の赤色灯','ビルの外壁でずっとついている赤い灯','建物','消防隊が入る場所を示す灯。停電に備えて蓄電池を持ち、つねに点灯すると決められている。','https://www.mlit.go.jp/notice/noticedata/pdf/201703/00006610.pdf','国土交通省'],
+['送水口','ビルの前にある銀色の2つの口','建物','消防車がここから建物の中の配管へ水を送り、上の階の消火に使う。','https://www.city.fukuoka.lg.jp/syobo/shido/anzen-anshin/kakuron_21.pdf','福岡市消防局',10],
+['エレベーターの鏡','奥のかべの鏡','建物','中で向きを変えられない車いすの人が、後ろを確かめながら安全に出るため。','https://www.city.kobe.lg.jp/documents/13647/03_03_04.pdf','神戸市'],
+['地下鉄の換気塔','道ばたの変わった形の塔','建物','地下の空気を外の新しい空気と入れ替える。飯田橋駅のものは建築家が設計した。',H+'283527','HugKum'],
+['すかしブロック','塀にある穴あきブロック','建物','塀に風を通す。模様ごとに「菱形」「青海波」などの通り名がある。',H+'283527','HugKum'],
+['サインポール','床屋の赤・白・青の回る看板','店先・道ばた','諸説あるが、床屋が外科も兼ねていたころの、血を抜く治療の棒と包帯がもとという説が有力。','https://www.news-postseven.com/archives/20160528_413310.html','NEWSポストセブン'],
+['変体仮名','そば屋ののれんの読めない文字','店先・道ばた','「きそば」の真ん中などに残る、昔のひらがな。今の形に統一されたのは明治時代。',H+'283527','HugKum'],
+['新井式回転抽選器','福引きのガラガラ','店先・道ばた','東京で洋服店を営んでいた新井卓也さんが発明し、1930年に特許を取った。','https://forbesjapan.com/articles/detail/74288','Forbes JAPAN'],
+['郵便差出箱13号','いちばんよく見る四角いポスト','店先・道ばた','ポストの正式名は「郵便差出箱」。13号は口が大きく、厚い郵便物も入れやすい。',H+'283527','HugKum'],
+['庚申塔','お地蔵さんに似た石の塔','店先・道ばた','中国から伝わった庚申信仰にもとづいて建てられた。三猿やニワトリが彫られたものもある。',H+'283527','HugKum']
+];
+
+const LV=['やさしい','ふつう','むずかしい'],LE=['Easy','Medium','Hard'],CE=['Roads','Underfoot','Signals','Poles and wires','Buildings','Shops and roadside'];
+/* クイズデータ：lv=難易度, a=正解, w=はずれ, n=名前, e=解説, s=出典 */
+const Q=[
+{lv:0,q:'窓の赤い三角は、何の目印？',a:'火災のとき、消防隊が外から入る窓',w:['火災のとき、中の人がはしごで逃げる窓','地震のとき、割れないよう補強した窓','掃除のとき、ゴンドラをとめる窓'],n:'消防隊進入口',e:'消防隊が入る場所を、外に知らせる印です。主に3階以上の窓に貼られています。',s:['https://yomuno.jp/posts/124440','ヨムーノ']},
+{lv:2,q:'ガードレールの丸い端、名前は？',a:'袖ビーム',w:['巻きレール','エンドカール','耳プレート'],n:'袖ビーム',e:'ガードレールの板を「ビーム」と呼び、その「袖」にあたる部分です。ぶつかったときの衝撃をやわらげる目的などがあります。',s:['https://www.walkerplus.com/article/1213427/','ウォーカープラス']},
+{lv:1,q:'道ばたで回るこの羽根、何のため？',a:'反射板の汚れを落とすため',w:['風の強さを運転者に知らせるため','反射板を光らせる電気を作るため','鳥がとまるのを防ぐため'],n:'風車つきデリネーター',e:'羽根の内側にゴムのワイパーがついています。風で回るたびに、反射板の表面をこすって汚れを落とします。',s:[K+'827159/2','くるまのニュース']},
+{lv:1,q:'電柱の横の黄色いカバー、名前は？',a:'支線ガード',w:['アースカバー','電線スリーブ','支柱プロテクター'],n:'支線ガード',e:'中には、電柱を支える「支線」というワイヤーが通っています。細くて丈夫なので、人や車がぶつかると危ないためおおっています。',s:[K+'480052/2','くるまのニュース']},
+{lv:1,q:'横断歩道に縦線がないのは、なぜ？',a:'雨水がたまりにくく、すべりにくくなるから',w:['夜、ライトを反射しすぎてまぶしかったから','自転車が縦線に沿って走ってしまったから','遠くから見ると線路に見えてしまったから'],n:'しま模様の横断歩道',e:'昔は、両端に縦線がある「はしご形」でした。白線で囲まれた部分に水がたまりやすいため、1992年に今の形が加わりました。',s:[K+'126548','くるまのニュース']},
+{lv:0,q:'道路の白いひし形、何の合図？',a:'この先に横断歩道がある',w:['この先で道幅がせまくなる','この先に優先道路がある','この先で車線が減る'],n:'横断歩道の予告',e:'信号のない横断歩道が近いことを知らせます。原則として約30m手前と、さらに10〜20m手前に描かれます。',s:[K+'118981','くるまのニュース']},
+{lv:0,q:'電柱のデコボコしたシート、何のため？',a:'張り紙を貼られにくくするため',w:['車がぶつかった衝撃をやわらげるため','作業する人が登りやすくするため','コンクリートのひび割れを防ぐため'],n:'張り紙防止シート',e:'表面のデコボコで、張り紙がつきにくくなります。1967年に発売された製品が、今も使われています。',s:['https://newswitch.jp/p/15511','ニュースイッチ']},
+{lv:2,q:'輪っか模様の急な坂、なぜコンクリート？',a:'急な坂では、アスファルトを固めにくいから',w:['急な坂では、アスファルトが夏に溶けるから','コンクリートのほうが、工事の費用が安いから','コンクリートのほうが、工事が早く終わるから'],n:'Oリングの跡',e:'アスファルトはローラーで押し固めますが、急な坂ではそれが難しくなります。輪っかはすべり止めで、リングを並べて作った跡です。',s:[T+'80038','乗りものニュース']},
+{lv:2,q:'横型の信号は、なぜ赤がいちばん右？',a:'道路の中央に近く、隠れにくいから',w:['右ききの人が、早く気づくから','つく時間が短い色から並べたから','縦型の信号を、右に倒したから'],n:'信号の赤の位置',e:'日本は左側通行なので、右側ほど道路の中央に近くなります。大事な赤を、街路樹などに隠れにくい側に置く考え方です。',s:[T+'128271','乗りものニュース']},
+{lv:1,q:'ビルの前の銀色の口、何のため？',a:'消防車から、建物の中へ水を送るため',w:['建物の水道を、消防車が吸い上げるため','地下にたまった雨水を、外へ出すため','屋上のタンクに、水道の水を入れるため'],n:'送水口',e:'消防隊がホースをつなぎ、建物の中の配管へ水を送ります。上の階の消火に使います。',s:['https://www.city.fukuoka.lg.jp/syobo/shido/anzen-anshin/kakuron_21.pdf','福岡市消防局']}
+];
+/* 追加の90問：[難易度, 絵, 問題, 正解, はずれ×3, 図鑑の名前(出典), 解説, 別の出典URL, 別の出典名] */
+const N=[
+[2,'beam','ガードレールの長い板、何と呼ぶ？','ビーム','ウイング','シールド','レーン','袖ビーム','板の部分が「ビーム」です。その端なので「袖ビーム」と呼びます。'],
+[0,'refl','道ばたに並ぶ丸い反射板、何のため？','夜に、道の形を知らせるため','車の速さを測るため','動物を遠ざけるため','工事の場所を示すため','デリネーター','ヘッドライトの光をはね返し、道の幅や曲がり方を伝えます。'],
+[2,'refl','道ばたの丸い反射板、名前は？','デリネーター','ロードビーコン','ガイドミラー','サイドリフレクタ','デリネーター','日本語では「視線誘導標」といいます。運転する人の視線を導く標識です。'],
+[2,'refl','高速道路の反射板、カーブ以外では何mおき？','50m','20m','80m','100m','デリネーター','一定の間隔なので、前の車との距離を測る目安にもなります。'],
+[1,'cone','道路のオレンジ色の棒、名前は？','車線分離標','速度抑制柱','進路案内標','通行規制棒','車線分離標','ラバーポール、ポストコーンなどの呼び名もあります。'],
+[0,'cone','道路のオレンジ色の棒、何のため？','道の区切りを分かりやすくするため','雪の深さを測るため','車の高さを確かめるため','歩く人がつかまるため','車線分離標','車線や合流の区切りを示します。反射板つきで、夜の目印にもなります。'],
+[0,'cone','オレンジ色の棒は、なぜやわらかい？','ぶつかっても車を傷つけにくいから','風でゆれて目立つから','雨の水をはじきやすいから','外して洗いやすいから','車線分離標','車が当たっても傷つけないよう、しなやかな素材でできています。',H+'283497','HugKum'],
+[0,'blink','中央分離帯で点滅する黄色い灯、何のため？','ぶつからないよう注意させるため','信号が変わる時を知らせるため','渋滞していると知らせるため','工事中だと知らせるため','ブリンカーライト','道が分かれる場所や中央分離帯に、車がぶつかるのを防ぎます。'],
+[2,'blink','中央分離帯で点滅する黄色い灯、名前は？','ブリンカーライト','コーションランプ','センターフラッシャー','アラートポール','ブリンカーライト','「分岐点用点滅灯」とも呼びます。道が分かれる場所の目印です。'],
+[0,'chat','センターラインの突起、乗り上げるとどうなる？','音と振動で気づかせる','自動で写真をとられる','車のライトがつく','タイヤの空気が抜ける','チャッターバー','わき見や居眠りで、はみ出しそうな車に知らせます。'],
+[1,'chat','センターラインに埋まった突起、名前は？','チャッターバー','センターブロック','バンプストーン','ラインストッパー','チャッターバー','アルミの鋳物が主流です。ゴムやコンクリートのものもあります。'],
+[2,'chat','チャッターバーの「チャッター」、どんな意味？','ガタガタ音を立てる','光をはね返す','道を2つに分ける','速さを落とす','チャッターバー','乗り上げたときの音と衝撃が、そのまま名前になっています。'],
+[1,'cat','道路にある光る突起、名前は？','キャッツアイ','フォックスアイ','ホタルブロック','スターマーク','キャッツアイ','夜に光る「ねこの目」という名前です。反射板がついています。'],
+[0,'cat','道路にある光る突起、何のため？','夜に、線の位置を見やすくするため','通った車の数を数えるため','水道管の場所を示すため','路面の雪をとかすため','キャッツアイ','夜でも中央の線が分かり、はみ出しを防ぎます。'],
+[0,'ring','坂道の丸いくぼみ、何のため？','すべり止めにするため','車の重さを測るため','雨水をためて冷やすため','坂の長さを示すため','Oリングの跡','歩く人、自転車、車が坂ですべるのを防ぎます。',T+'133369','乗りものニュース'],
+[1,'ring','坂道の丸いくぼみ、どうやって作る？','固まる前に輪を並べて、あとで外す','固まったあと、機械で丸くけずる','丸い型のローラーを転がす','丸い石を並べて、焼きつける','Oリングの跡','職人が輪を規則正しく並べ、固まったら取り除きます。'],
+[2,'ring','坂道のくぼみを作る輪、直径はおよそ何cm？','14cm','5cm','30cm','45cm','Oリングの跡','「Oリング」という輪を使います。'],
+[1,'broom','コンクリートの細かいすじ、名前は？','ほうき目','すだれ目','なみ目','うろこ目','ほうき目','大きなはけで、表面をなでてつけます。'],
+[0,'broom','コンクリートの細かいすじ、何のため？','すべり止めにするため','日光の熱をためるため','ひびを見つけやすくするため','雑草が生えるのを防ぐため','ほうき目','表面をザラザラにして、すべりにくくします。'],
+[1,'groove','路面に刻まれた細い溝、何のため？','水の膜を減らし、すべりを防ぐため','落ち葉を集めるため','地下に電線を通すため','車線の幅を測るため','グルービング','雨の日にタイヤが水に浮く現象を防ぎます。'],
+[2,'groove','路面に細い溝を刻む工事、名前は？','グルービング','ストライピング','スリッティング','ラインカット','グルービング','縦の溝はゆるいカーブなど、横の溝は急な坂などに向いています。'],
+[2,'zebra','縦線のない横断歩道、日本で加わったのは何年？','1992年','1964年','1978年','2005年','しま模様の横断歩道','それまでは、両端に縦線がある形でした。'],
+[0,'ladder','両端に線があった昔の横断歩道、何の形と呼ぶ？','はしご形','あみだくじ形','魚の骨形','階段形','しま模様の横断歩道','今の形は、シマウマにちなんで「ゼブラ」と呼ばれます。'],
+[2,'zebra','日本に横断歩道が初めてできたのは、いつ？','1920年','1890年','1946年','1964年','しま模様の横断歩道','路面電車の線路を渡るためのもので、2本の線だけでした。',K+'520465','くるまのニュース'],
+[1,'wide','白線が少ない横断歩道、ねらいは？','長持ちさせ、維持費を減らすため','車から目立たなくするため','自転車を速く走らせるため','渡る時間を短くするため','すき間の広い横断歩道','間隔を広げると白線の本数が減り、塗り直しも楽になります。'],
+[2,'wide','横断歩道の白線の間隔、上限は何cm？','90cm','60cm','120cm','150cm','すき間の広い横断歩道','以前は45〜50cmと決まっていました。'],
+[1,'dia','近いほうのひし形から横断歩道まで、およそ何m？','30m','10m','80m','100m','「横断歩道','この30mの間は、ほかの車を追い越すことも禁止です。'],
+[1,'dia','ひし形が描かれるのは、どんな横断歩道の手前？','信号のない横断歩道','歩道橋の下の横断歩道','踏切のそばの横断歩道','夜だけ使う横断歩道','「横断歩道','信号がなく見落としやすいので、先に知らせます。'],
+[2,'dia','道路のひし形マーク、縦の長さは？','5m','1m','3m','10m','「横断歩道','横は1.5mです。走る車から見やすいよう、細長く描きます。','https://young-machine.com/2024/09/02/571970/','ヤングマシン'],
+[1,'mirror','カーブミラーの正式な名前は？','道路反射鏡','交差点確認鏡','安全凸面鏡','交通補助鏡','道路反射鏡','強い風や衝撃などの試験に合格したものを、こう呼びます。'],
+[0,'mirror','カーブミラーに映る車、どう見える？','実際より小さく、遠くに見える','実際より大きく、近くに見える','実際と同じ大きさに見える','上下が逆さまに見える','道路反射鏡','まだ遠いと思っても、近くまで来ていることがあります。','https://www.city.nagoya.jp/bousai/anzen/1014355/1014739/1014740.html','名古屋市'],
+[0,'mirror','カーブミラーの表面、どんな形？','まん中がふくらんでいる','まん中がへこんでいる','完全に平らになっている','細かく波打っている','道路反射鏡','ふくらんだ鏡は、せまい面に広い範囲を映せます。'],
+[2,'mirror','カーブミラーの始まりとされる場所は？','鉄道のカーブ','山の峠道','港の倉庫','工場の通路','道路反射鏡','諸説ありますが、1960年代に鉄道のカーブに置いた鏡が始まりとされます。','https://motor-fan.jp/headline/1232231/','モーターファン'],
+[0,'fence','歩道のパイプの柵、何のため？','歩く人が車道を渡るのを防ぐため','自転車をとめるため','歩く人が座って休むため','車の衝突を受け止めるため','横断防止柵','車を受け止めるガードレールとは、役割が違います。'],
+[1,'fence','歩道のパイプの柵、名前は？','横断防止柵','車両防護柵','通行分離柵','歩道保護柵','横断防止柵','歩く人が道路を勝手に横断しないように置く柵です。'],
+[1,'boll','歩道の入口の短い柱、名前は？','ボラード','パイロン','ピロティ','バラスト','ボラード','港で船をつなぐ柱と、同じ名前です。'],
+[0,'boll','歩道の入口の短い柱、何のため？','車が入るのを防ぐため','犬をつないでおくため','道の幅を測るため','荷物を置いて休むため','ボラード','人は通れて、車は通れない間隔で立っています。'],
+[1,'boll','ボラードは、もとは何の柱？','船のロープを結ぶ柱','馬をつなぐ柱','旗を立てる柱','灯りをともす柱','ボラード','港で見かける、船をつなぐための柱です。'],
+[0,'tline','線がならぶ黄色いブロック、意味は？','この方向に進む','ここで止まる','階段がある','店の入口がある','線状ブロック','足の裏や白い杖で、線の向きをたどって歩きます。'],
+[1,'tline','点字ブロックの正式な名前は？','視覚障害者誘導用ブロック','視覚障害者優先用ブロック','歩行者安全確認用ブロック','歩道方向案内用ブロック','線状ブロック','線の形と点の形の、2種類があります。','https://www.ipec.okayama-u.ac.jp/shien/wp-content/uploads/sites/11/2025/05/189aed5b5a8a28d6739c29209ed30c41.pdf','岡山大学'],
+[1,'tline','点字ブロックが生まれた国は？','日本','イギリス','アメリカ','ドイツ','線状ブロック','1965年に三宅精一さんが考えました。今は国際規格にもなっています。',T+'678277','乗りものニュース'],
+[2,'tdot','点字ブロックが世界で初めて置かれたのは、何県？','岡山県','広島県','兵庫県','福岡県','点状ブロック','1967年3月18日、今の岡山市中区の交差点に置かれました。',T+'678277','乗りものニュース'],
+[0,'tdot','丸い点がならぶ黄色いブロック、意味は？','この先に注意する','まっすぐ進む','右に曲がる','駅が近い','点状ブロック','階段や横断歩道の手前、道が分かれる場所などにあります。'],
+[1,'tdot','点字ブロックに黄色が多いのは、なぜ？','弱視の人が見分けやすいから','夜に自分で光るから','汚れが目立たないから','塗料がいちばん安いから','点状ブロック','まわりの路面との明るさの差で、位置が分かります。','https://www.city.ota.tokyo.jp/seikatsu/fukushi/shougai/mizikana_kaishoho/motto/braile-block.html','大田区'],
+[0,'esc','横断歩道の中の点々の帯、何のため？','目の不自由な人が、まっすぐ渡るため','自転車が、まっすぐ走るため','車が、正しい位置で止まるため','雨水を、まん中から流すため','エスコートライン','横断歩道の中にも、足で分かる目印を続けています。'],
+[0,'man','マンホールのふたは、なぜ丸い？','ずれても、穴に落ちないから','車が通ると、回るから','地下の水圧を、逃がすから','中のはしごが、丸いから','丸いマンホール','円はどの向きでも幅が同じです。四角だと、斜めにしたとき落ちます。'],
+[2,'man','マンホールのふた、何でできている？','ダクタイル鋳鉄','ステンレス','アルミニウム','銅','マンホールの模様','いろいろな素材を混ぜた丈夫な鉄です。重い車が通っても耐えられます。',K+'384498/2','くるまのニュース'],
+[0,'manp','マンホールのふたのデコボコ、何のため？','すべりにくくするため','音を小さくするため','ふたを軽くするため','雨水をためるため','マンホールの模様','きれいな模様にも、すべりを防ぐ役目があります。'],
+[1,'manp','東京都のマンホールの模様にある木は？','イチョウ','ケヤキ','マツ','スギ','マンホールの模様','イチョウは東京都の木です。'],
+[2,'manp','東京都のマンホールの模様にいる鳥は？','ユリカモメ','スズメ','ツバメ','ハト','マンホールの模様','ユリカモメは東京都の鳥です。'],
+[2,'hand','マンホールに似た小さなふた、名前は？','ハンドホール','ミニマンホール','ケーブルボックス','サービスホール','ハンドホール','電気や通信のケーブルなどを点検するための穴です。'],
+[1,'hand','ハンドホールは、なぜ「ハンド」？','手だけを入れて作業するから','手でふたを持ち上げるから','手のひらと同じ大きさだから','手作りのふただから','ハンドホール','人（マン）が入るのがマンホール、手（ハンド）を入れるのがハンドホールです。'],
+[1,'oya','大きなふたの中に小さなふた、名前は？','親子マンホール','双子マンホール','二重マンホール','重ねマンホール','親子マンホール','大小2つのふたを組み合わせています。'],
+[2,'oya','親子マンホールの大きいふた、何のため？','大型の機械を入れるため','2人同時に入るため','雨水を多く流すため','空気を入れ替えるため','親子マンホール','ふだん人が出入りするのは、小さいふたのほうです。'],
+[0,'bound','地面の矢印や十字の印、何を示す？','土地の境目','北の方角','水道管の向き','避難する方向','境界標','石やコンクリート、金属などで作られています。'],
+[2,'bound','地面の矢印や十字の印、名前は？','境界標','方位標','地点標','通行標','境界標','土地や道路の範囲を示す、大切な印です。'],
+[2,'boundx','十字の印では、どこが土地の境目？','十字の中心','十字の上の端','印の右下の角','印のまわりの枠','境界標','矢印の形なら、矢印の先が境目です。'],
+[0,'grate','歩道の金属の格子、下から風が来るのはなぜ？','地下鉄の空気を入れ替えているから','冬に歩道を温めているから','雨でぬれた道を乾かしているから','地下のお店を冷やしているから','地下鉄の換気口','電車が通るときの風の力で、自然に空気が入れ替わります。'],
+[0,'vsig0','縦型の信号、いちばん上の色は？','赤','青','黄','決まっていない','信号の赤の位置','上のほうがまわりの景色にまぎれにくく、見やすいためです。'],
+[1,'sig','右側通行の国の横型信号、赤はどこに置くことがある？','いちばん左','まん中','別の柱','信号の裏','信号の赤の位置','右側通行では、左のほうが道路の中央に近くなります。'],
+[0,'vsig','雪国に縦型の信号が多いのは、なぜ？','雪が積もりにくいから','電気代が安くなるから','雪かきの車が通りやすいから','寒くても電球が切れないから','縦型の信号機','上の面が小さいので、雪がたまりにくく、重みで壊れるのも防げます。'],
+[2,'thin','薄い信号機の、雪の日の弱点は？','ついた雪がとけにくい','重みで折れやすい','光の色が変わりやすい','音が鳴らなくなる','薄型フラット信号機','あまり熱を出さないためです。ヒーターなどの対策が進められています。'],
+[2,'thin','ひさしのない薄い信号、名前は？','薄型フラット信号機','省エネパネル信号機','軽量スリム信号灯','LEDボード信号機','薄型フラット信号機','軽くて場所をとらず、強い風にも強い信号機です。'],
+[0,'shi','電柱の横の黄色いカバー、中身は？','電柱を支えるワイヤー','家につながる電話線','雨水を流す管','雷を逃がす電線','支線ガード','電柱を斜めに引っぱって、倒れないようにしています。'],
+[2,'shi','電柱を斜めに支えるワイヤー、名前は？','支線','幹線','側線','引込線','支線ガード','だから、おおうカバーは「支線ガード」です。'],
+[0,'tora','電柱の黄色と黒のしま、何のため？','目立たせて、衝突を防ぐため','電圧が高いと知らせるため','工事の予定を知らせるため','電柱の高さを示すため','電柱標識板','灰色の電柱は街にまぎれやすいので、目立つ色を巻いています。'],
+[2,'tora','電柱の黄色と黒のしま、名前は？','電柱標識板','電柱保護帯','警戒反射帯','衝突防止幕','電柱標識板','歩く人や車に、電柱の位置を知らせる板です。'],
+[1,'tora','電柱の黄色い部分、夜はどうなる？','ライトを反射して光る','電気がついて光る','赤い色に変わる','触ると温かくなる','電柱標識板','黄色い部分が反射板になっていて、夜も電柱に気づけます。'],
+[2,'sheet','電柱の張り紙防止シート、発売は何年？','1967年','1923年','1985年','2001年','張り紙防止シート','丈夫で長持ちするので、今も街で見かけます。'],
+[0,'step','電柱の左右に出ている棒、何のため？','作業する人が登るため','電線を巻きつけるため','看板をかけるため','鳥を休ませるため','足場ボルト','電線などの点検や工事のとき、足をかけます。'],
+[1,'step','電柱の左右に出ている棒、名前は？','足場ボルト','はしごピン','登りくぎ','昇降フック','足場ボルト','外して付けられるボルトの形です。'],
+[1,'num','電柱の小さな札で、分かることは？','電柱の持ち主','電気の使用量','次の停電の日','電線の長さ','電柱番号札','電力会社の電柱と、NTTの電柱があります。'],
+[2,'num','東京電力とNTT東日本の札が2枚。持ち主は？','下の札の会社','上の札の会社','大きい札の会社','新しい札の会社','電柱番号札','1枚だけなら、その会社の電柱です。'],
+[1,'spi','電線に巻きついたらせん、何のため？','通信線を通して束ねるため','電気の力を強くするため','電線を冷やすため','電線の長さを測るため','スパイラル状のハンガー','先にらせんを張っておき、あとから線を通せます。'],
+[0,'ball','送電線についた大きな玉、何のため？','飛行機などに電線を知らせるため','雷を集めるため','電気をためておくため','電線の重さをつり合わせるため','球形標示物','空から見えにくい電線を、色のついた玉で目立たせます。'],
+[2,'ball','送電線につける玉、直径は何cm以上？','50cm','5cm','15cm','200cm','球形標示物','赤と白、または黄赤と白を交互につけます。'],
+[0,'tower','鉄塔が赤と白なのは、なぜ？','昼に、飛行機から見えやすくするため','鉄がさびるのを、防ぐため','遠くから、高さを測るため','持ち主の会社の、色だから','昼間障害標識','航空法で決められた、昼の目印です。夜は灯りで知らせます。'],
+[2,'tower','赤と白の目印が決められているのは、高さ何mから？','60m','20m','100m','150m','昼間障害標識','60m以上で、昼に空から見えにくい鉄塔や煙突などが対象です。'],
+[1,'san','窓の赤い三角、主に何階から上にある？','3階','1階','6階','10階','消防隊進入口','高さ31mまでの階が対象です。もっと高い階は、非常用エレベーターなどを使います。'],
+[1,'lamp','ビルの外の赤い灯、何の目印？','消防隊が入る場所','警察官がいる場所','駐車場が満車のとき','エレベーターが止まったとき','非常用進入口','火災のとき、消防隊が外から入る場所を示します。'],
+[2,'lamp','ビルの外の赤い灯、停電したらどうなる？','電池でつき続ける','すぐに消える','青色に変わる','大きな音が鳴る','非常用進入口','30分間は続けてつくよう、蓄電池を持つ決まりです。'],
+[1,'sou','ビルの前の銀色の口、名前は？','送水口','放水口','採水口','排水口','送水口','消防車が水を送りこむ口です。水が出る「放水口」は建物の中にあります。'],
+[0,'elev','エレベーターの奥の鏡、何のため？','車いすの人が、後ろを見て出るため','身だしなみを、整えるため','部屋を、広く見せるため','忘れ物に、気づかせるため','エレベーターの鏡','中で向きを変えられないとき、鏡で出口を確かめて後ろ向きに出ます。'],
+[0,'vent','地下鉄の近くにある変わった塔、何のため？','地下の空気を入れ替えるため','電車に時刻を知らせるため','雨水をためておくため','電波を遠くに送るため','地下鉄の換気塔','飯田橋駅の塔のように、建築家が設計したものもあります。'],
+[1,'blk','塀にある穴あきブロック、名前は？','すかしブロック','風穴ブロック','花形ブロック','格子ブロック','すかしブロック','風を通すブロックです。模様ごとの呼び名もあります。'],
+[1,'sign','床屋の赤・白・青の看板、名前は？','サインポール','バーバーランプ','トリコロール灯','スパイラル看板','サインポール','昔の治療で使った棒と包帯が、もとになったという説が有力です。'],
+[0,'noren','そば屋ののれんの読めない文字、正体は？','昔のひらがな','中国の漢字','店だけの暗号','お寺の印','変体仮名','「変体仮名」といいます。今のひらがなにそろえられたのは明治時代です。'],
+[2,'gara','福引きのガラガラ、正式な名前は？','新井式回転抽選器','福玉式回転抽選機','丸山式玉出し器','商店街用抽選箱','新井式回転抽選器','考えたのは洋服店の新井卓也さんです。1930年に特許を取りました。'],
+[1,'post','郵便ポストの正式な名前は？','郵便差出箱','郵便投入箱','郵便回収箱','郵便収集函','郵便差出箱','よく見る四角いポストは「13号」という型です。'],
+[2,'kou','お地蔵さんに似た庚申塔、よく彫られている動物は？','サル','キツネ','ウサギ','カメ','庚申塔','「見ざる・聞かざる・言わざる」の三猿です。ニワトリが彫られたものもあります。']
+];
+/* 絵（320×200）：主役は必ず中心(160,100)に置く。
+   P(背景, まわりのもの[淡く], 主役[輪郭線つき], ピント枠の幅, 高さ, 輪郭線なし) */
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const BG={sky:'<path d="M0 0h320v200H0z" fill="url(#vSky)"/><use href="#town"/>',road:'<path d="M0 0h320v200H0z" fill="url(#vRoad)"/>',
+pave:'<path d="M0 0h320v200H0z" fill="url(#vPave)"/><path d="M0 30h320M0 170h320M80 0v30M240 0v30M80 170v30M240 170v30M20 30v140M300 30v140" stroke="#b7b1a2" stroke-width="2"/>',wall:'<path d="M0 0h320v200H0z" fill="url(#vWall)"/>',conc:'<path d="M0 0h320v200H0z" fill="url(#vConc)"/>'};
+const P=(b,c,s,w,h,n)=>{const x=160-w/2,y=100-h/2,X=160+w/2,Y=100+h/2,k=15,d=`M${x} ${y+k}v${-k}h${k}M${X-k} ${y}h${k}v${k}M${X} ${Y-k}v${k}h${-k}M${x+k} ${Y}h${-k}v${-k}`;
+ return`${BG[b]}<g opacity=".4">${c}</g><g${n?'':' filter="url(#ol)"'}>${s}</g><path d="${d}" fill="none" stroke="#1b2530" stroke-width="7"/><path d="${d}" fill="none" stroke="#ffd21f" stroke-width="3.6"/>`};
+const pole=(x,w)=>`<path d="M${x-w/2} -4h${w}v208h${-w}z" fill="url(#gPole)"/>`,gnd=y=>`<path d="M0 ${y}h320v${200-y}H0z" fill="#cfc8b8"/>`,white='#f7f7f3';
+/* 中心にそろえた横断歩道 */
+const zb=(n,t)=>rep(n,i=>{const y=26+i*(148-t)/(n-1),a=70-(y-26)*.2,b=70-(y+t-26)*.2;return`<path d="M${a} ${y}H${320-a}L${320-b} ${y+t}H${b}z" fill="${white}"/>`});
+const cover=r=>`<circle cx="160" cy="100" r="${r}" fill="#4d565d"/><circle cx="160" cy="100" r="${r-6}" fill="#98a2a9"/>`,cut='#59636b';
+const sg=(cs,v)=>cs.map((c,i)=>{const x=v?160:160+(i-1)*62,y=v?100+(i-1)*50:100,r=v?20:25;return`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><path d="M${x-r-3} ${y-3}a${r+3} ${r+3} 0 0 1 ${2*r+6} 0l-5-1a${r-2} ${r-2} 0 0 0 ${-2*r+4} 0z" fill="#333d39"/>`}).join('');
+const disc=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#eef1f1"/><circle cx="${x}" cy="${y}" r="${r*.8}" fill="url(#gRefl)"/><path d="${rep(5,i=>{const d=(i-2)*r*.27,l=Math.sqrt((r*.74)**2-d*d);return`M${x-l} ${y+d}h${2*l}M${x+d} ${y-l}v${2*l}`})}" stroke="#ffd6a6" stroke-width="${r*.035}"/>`;
+const cone=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cy="68" rx="30" ry="9" fill="#b9440c"/><path d="M-10-62q10-12 20 0l4 130h-28z" fill="#f4691e"/><path d="M4-68l6 6 4 130H6z" fill="#c94f12"/><path d="M-11.500-40h23l.6 22h-24.200zM-12.600 0h25.200l.7 22h-26.600z" fill="#fff"/></g>`;
+const boll=(x,k)=>`<g transform="translate(${x} 100) scale(${k})"><path d="M-22-52q0-20 22-20t22 20V70h-44z" fill="url(#gMetal)"/><path d="M8-71q14 4 14 19V70H8z" fill="#4d565d" opacity=".45"/><path d="M-22-28h44v18h-44z" fill="#ffd21f"/></g>`;
+const tile=(x,dots)=>`<g transform="translate(${x} 100)"><rect x="-64" y="-64" width="128" height="128" fill="#ffd21f"/>${dots?rep(25,i=>`<circle cx="${(i%5-2)*24+1.5}" cy="${((i/5|0)-2)*24+2}" r="8.800" fill="#c99800"/><circle cx="${(i%5-2)*24}" cy="${((i/5|0)-2)*24}" r="7.800" fill="#ffe87f"/>`):rep(4,i=>`<rect x="-52" y="${-50+i*28}" width="104" height="16" rx="8" fill="#c99800"/><rect x="-52" y="${-52+i*28}" width="102" height="14" rx="7" fill="#ffe87f"/>`)}</g>`;
+const ball=(x,y,r,c,d)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${d}"/><circle cx="${x-r*.12}" cy="${y-r*.12}" r="${r*.86}" fill="${c}"/><circle cx="${x-r*.36}" cy="${y-r*.38}" r="${r*.2}" fill="#fff" opacity=".7"/>`;
+const plate=(x,m)=>`<g transform="translate(${x} 100)"><rect x="-48" y="-48" width="96" height="96" fill="#f4f2ea"/><path d="M48-48l7 7v96h-96l-7-7h96z" fill="#a39d8d"/><path d="${m?'M-30 30L22-22':'M0-36v72M-36 0h72'}" stroke="#d9322a" stroke-width="12"/>${m?'<path d="M36-36l-8 40-32-32z" fill="#d9322a"/>':''}</g>`;
+const win=(x,y)=>`<path d="M${x-52} ${y-62}h104v124h-104z" fill="#b9b09b"/><path d="M${x-46} ${y-56}h92v112h-92z" fill="url(#gGlass)"/><path d="M${x} ${y-56}v112" stroke="#f5f1e6" stroke-width="5"/>`;
+const mouth=x=>`<circle cx="${x}" cy="102" r="37" fill="#4d565d"/><circle cx="${x-2}" cy="99" r="35" fill="url(#gMetal)"/><circle cx="${x-2}" cy="99" r="24" fill="#333c44"/><circle cx="${x-2}" cy="99" r="20" fill="#8f9aa1"/><path d="M${x-17} 92a17 17 0 0 1 28-6" fill="none" stroke="#fff" stroke-width="4"/><path d="M${x-42} 93h9v13h-9zM${x+29} 93h9v13h-9z" fill="#6d777e"/>`;
+const A={
+san:P('wall',win(26,100)+win(294,100),win(160,100)+'<path d="M126 72h68l-34 58z" fill="#e01e1e" stroke="#fff" stroke-width="4"/>',124,146),
+sode:P('sky',gnd(160)+'<path d="M60 60h26v120H60z" fill="#7d8790"/><path d="M-4 68h100v64H-4z" fill="url(#gRail)"/>','<path d="M88 62h104q42 0 42 38t-42 38H88z" fill="url(#gRail)"/><path d="M190 64q40 0 40 36t-40 36q18-14 18-36t-18-36z" fill="#69737b"/><path d="M108 62v76" stroke="#69737b" stroke-width="3"/><circle cx="98" cy="82" r="4" fill="#59636b"/><circle cx="98" cy="118" r="4" fill="#59636b"/>',170,104),
+beam:P('sky',gnd(160)+'<path d="M62 50h20v130H62zM238 50h20v130h-20z" fill="#7d8790"/>','<path d="M-6 66h332v68H-6z" fill="url(#gRail)"/><g fill="#59636b"><circle cx="72" cy="78" r="4"/><circle cx="72" cy="122" r="4"/><circle cx="248" cy="78" r="4"/><circle cx="248" cy="122" r="4"/></g>',250,104),
+fan:P('sky',gnd(182),'<path d="M153 130h14v74h-14z" fill="#dfe4e6"/>'+disc(160,100,42)+rep(6,i=>`<path d="M160 56q26-26 48-12-8 24-26 28z" fill="#fff" transform="rotate(${i*60} 160 100)"/>`)+'<path d="M156 60h8v80h-8z" fill="#1b2530" transform="rotate(24 160 100)"/><circle cx="160" cy="100" r="7" fill="#1b2530"/>',162,162),
+refl:P('sky',gnd(182)+'<path d="M276 126h5v60h-5z" fill="#7d8790"/>'+disc(278,116,14),'<path d="M151 140h18v64h-18z" fill="#dfe4e6"/>'+disc(160,100,54),128,128),
+shi:P('sky',gnd(184)+pole(58,40)+'<path d="M58 -90L240 250" stroke="#1b2530" stroke-width="4"/>','<path d="M122 29L198 171" stroke="#b98a00" stroke-width="30"/><path d="M119 30L193 170" stroke="#ffd21f" stroke-width="22"/><path d="M114 34L184 166" stroke="#fff3b0" stroke-width="4"/>',116,162),
+zebra:P('road','',zb(5,18),220,164,1),
+ladder:P('road','',zb(5,15)+`<path d="M66 20h12L48 180H34zM242 20h12l32 160h-14z" fill="${white}"/>`,268,176,1),
+wide:P('road','',zb(3,22),220,164,1),
+dia:P('road',`<path d="M118-4h5L24 204H8zM202-4h-5l99 208h16z" fill="${white}"/><path d="M160 4l9 12-9 13-9-13z" fill="none" stroke="${white}" stroke-width="4"/>`,`<path d="M160 42l40 56-40 62-40-62z" fill="none" stroke="${white}" stroke-width="15"/>`,122,154,1),
+sheet:P('sky','',pole(160,84)+'<path d="M114 30h92v140h-92z" fill="#d8cfb4"/>'+rep(63,i=>{const x=122+i%7*12.700,y=42+(i/7|0)*14.600;return`<circle cx="${x+1.200}" cy="${y+1.500}" r="4.800" fill="#93886a"/><circle cx="${x}" cy="${y}" r="4.300" fill="#f7f1de"/>`})+'<path d="M112 32h96v7h-96zM112 161h96v7h-96z" fill="#4d565d"/><path d="M184 39h22v122h-22z" fill="#4c4430" opacity=".22"/>',118,162),
+ring:P('conc',[[32,24],[186,60]].map(([y,r])=>rep(5,i=>`<ellipse cx="${160+(i-2)*r*2.500}" cy="${y}" rx="${r}" ry="${r*.62}" fill="none" stroke="#6b675d" stroke-width="${r*.26}"/>`)).join('')+rep(5,i=>i==2?'':`<ellipse cx="${160+(i-2)*112}" cy="100" rx="44" ry="28" fill="none" stroke="#6b675d" stroke-width="12"/>`),'<ellipse cx="160" cy="100" rx="44" ry="28" fill="none" stroke="#4f4b42" stroke-width="15"/><ellipse cx="160" cy="103" rx="44" ry="28" fill="none" stroke="#8d887b" stroke-width="7"/>',128,96,1),
+sig:P('sky',pole(14,18)+'<path d="M14 66h110v9H14zM14 126h110v8H14z" fill="#7d8790"/>','<rect x="54" y="60" width="212" height="84" rx="42" fill="#4f5a55"/><rect x="54" y="56" width="212" height="84" rx="42" fill="#87948e"/>'+sg(['#1a4b45','#5e4c12','#ff3b30'])+'<circle cx="213" cy="91" r="7" fill="#ffaaa3"/>',236,110),
+vsig:P('sky',pole(40,18)+'<path d="M40 50h100v8H40zM40 142h100v8H40z" fill="#7d8790"/>','<rect x="126" y="16" width="74" height="176" rx="36" fill="#4f5a55"/><rect x="123" y="13" width="74" height="176" rx="36" fill="#87948e"/>'+sg(['#ff3b30','#5e4c12','#1a4b45'],1)+'<circle cx="153" cy="43" r="6" fill="#ffaaa3"/><path d="M126 32q4-26 34-26t34 26q-16-12-34-12t-34 12z" fill="#fff"/>',100,192),
+thin:P('sky',pole(14,18)+'<path d="M14 74h60v8H14zM14 120h60v7H14z" fill="#7d8790"/>','<rect x="52" y="62" width="216" height="84" rx="8" fill="#8d9893"/><rect x="52" y="56" width="216" height="84" rx="8" fill="#e6ebe9"/>'+['#12b49a','#66551d','#5a1d1a'].map((c,i)=>`<circle cx="${94+i*66}" cy="98" r="28" fill="${c}"/>`).join('')+rep(24,i=>{const a=i*2.400,r=5*Math.sqrt(i);return`<circle cx="${(94+r*Math.cos(a)).toFixed(1)}" cy="${(98+r*Math.sin(a)).toFixed(1)}" r="2" fill="#c9fff4"/>`}),240,110),
+sou:P('wall','','<path d="M64 36h196v132H64z" fill="#4d565d"/><path d="M60 32h196v132H60z" fill="url(#gMetal)"/>'+mouth(114)+mouth(206)+'<path d="M112 140q46 26 92 0" fill="none" stroke="#4d565d" stroke-width="4" stroke-dasharray="6 3"/><g fill="#4d565d"><circle cx="72" cy="44" r="4"/><circle cx="244" cy="44" r="4"/><circle cx="72" cy="152" r="4"/><circle cx="244" cy="152" r="4"/></g>',222,156),
+cone:P('road','<path d="M0 158h320v12H0z" fill="#fff"/>'+cone(48,100,.9)+cone(272,100,.9),cone(160,96,1.150),96,176),
+blink:P('sky',gnd(172)+'<path d="M40 24l30 14M34 76h34M280 24l-30 14M286 76h-34" stroke="#f0a800" stroke-width="9"/>','<path d="M148 110h24v84h-24z" fill="url(#gPole)"/><path d="M112 138h96v46h-96z" fill="#ffd21f"/><path d="M112 138h28l-28 32zM176 138h32v6l-36 40h-36z" fill="#1b2530"/><circle cx="160" cy="68" r="54" fill="#27323d"/><circle cx="160" cy="68" r="43" fill="#ffc21a"/><circle cx="145" cy="53" r="13" fill="#fff0b8"/>',128,180),
+chat:P('road','<path d="M0 94h320v14H0z" fill="#ffd21f"/>'+[-10,250].map(x=>`<path d="M${x} 126l24-52h84l-22 52z" fill="#fff"/>`).join(''),'<path d="M88 126l34-60h116l-28 60z" fill="#e6eaec"/><path d="M88 126h122v18H88z" fill="#7d8790"/><path d="M210 126l28-60v14l-28 64z" fill="#a9b2b8"/><path d="M110 118l22-42h26" fill="none" stroke="#fff" stroke-width="4"/>',182,108),
+cat:P('road','<path d="M150-4h20l22 208h-64z" fill="#fff"/><path d="M147 24l5-11h16l5 11z" fill="#ffd84a"/>','<path d="M84 128l30-52h92l30 52v14H84z" fill="#7d8790"/><path d="M84 128l30-52h92l30 52z" fill="#dfe4e6"/><path d="M112 118l14-26h68l14 26z" fill="#ffc400"/><path d="M122 112l9-15h58l9 15z" fill="#fff3a8"/>',184,104),
+broom:P('conc','',`<path d="M50 34h220v132H50z" fill="#c9c5b8"/>`+rep(37,i=>`<path d="M${53+i*6} 36q${i%3-1} 64 ${i%2} 128" stroke="${i%2?'#8f8a7c':'#f1eee4'}" stroke-width="3" fill="none"/>`),240,152),
+groove:P('road','',`<path d="M50 30h220v140H50z" fill="#59636b"/>`+rep(9,i=>`<path d="M50 ${38+i*15}h220v7H50z" fill="#1b2228"/><path d="M50 ${45+i*15}h220v2H50z" fill="#8d979f"/>`),240,160),
+mirror:P('sky',gnd(182),'<path d="M150 160h20v46h-20z" fill="#e07c10"/><circle cx="160" cy="100" r="74" fill="#f08a1c"/><circle cx="160" cy="103" r="62" fill="#bfe0f3"/><path d="M99 114q61-26 122 0a62 62 0 0 1-122 0z" fill="#59636b"/><path d="M158 104l-22 56q24 8 48 0l-22-56z" fill="#fff"/><path d="M180 102h26v16h-26z" fill="#d9322a"/><path d="M184 105h18v5h-18z" fill="#bfe0f3"/><circle cx="185" cy="120" r="4" fill="#1b2530"/><circle cx="201" cy="120" r="4" fill="#1b2530"/><path d="M88 78q16-50 72-52 56 2 72 52-72-32-144 0z" fill="#d06f0a"/>',166,166),
+fence:P('sky',gnd(168)+'<g fill="none" stroke="#7d8790" stroke-width="11"><rect x="-120" y="38" width="160" height="100" rx="18"/><rect x="280" y="38" width="160" height="100" rx="18"/></g>','<g fill="none" stroke="#7d8790" stroke-width="13"><rect x="66" y="36" width="188" height="102" rx="18"/><path d="M66 88h188M92 138v46M228 138v46"/></g><g fill="none" stroke="#f3f5f5" stroke-width="4"><path d="M86 33h148M72 85h176"/></g>',216,168),
+boll:P('sky',gnd(166)+boll(46,.86)+boll(274,.86),boll(160,1.120),92,176),
+tline:P('pave',tile(30)+tile(290),tile(160),148,148),
+tdot:P('pave',tile(30,1)+tile(290,1),tile(160,1),148,148),
+esc:P('road',zb(6,15),'<path d="M134-4h52l12 208h-76z" fill="#f3ecc4"/>'+rep(12,i=>`<path d="M${139-i*.9} ${10+i*17}h${42+i*1.800}" stroke="#a8984a" stroke-width="8" stroke-dasharray="8 5"/>`),108,184),
+man:P('road','',cover(84)+rep(3,i=>`<circle cx="160" cy="100" r="${25+i*20}" fill="none" stroke="${cut}" stroke-width="6"/>`)+rep(12,i=>`<path d="M160 88V28" stroke="${cut}" stroke-width="6" transform="rotate(${i*30} 160 100)"/>`)+`<circle cx="160" cy="100" r="14" fill="${cut}"/>`,184,184),
+manp:P('road','',cover(84)+rep(8,i=>`<g transform="rotate(${i*45} 160 100)"><path d="M160 80l-21-34q9-12 19-6l2 10 2-10q10-6 19 6z" fill="${cut}"/><path d="M160 80v8" stroke="${cut}" stroke-width="5"/></g>`)+rep(24,i=>`<rect x="155" y="25" width="10" height="7" fill="${cut}" transform="rotate(${i*15} 160 100)"/>`)+`<circle cx="160" cy="100" r="11" fill="${cut}"/>`,184,184),
+oya:P('road','',cover(86)+rep(36,i=>`<rect x="156" y="22" width="8" height="13" fill="${cut}" transform="rotate(${i*10} 160 100)"/>`)+'<circle cx="160" cy="100" r="54" fill="#1b2530"/><circle cx="160" cy="100" r="50" fill="#c3cbd0"/>'+rep(3,i=>`<circle cx="160" cy="100" r="${12+i*14}" fill="none" stroke="${cut}" stroke-width="6"/>`),186,186),
+hand:P('pave','','<path d="M76 38h168v124H76z" fill="#4d565d"/><path d="M84 46h152v108H84z" fill="#98a2a9"/>'+rep(35,i=>`<rect x="${94+i%7*20}" y="${54+(i/7|0)*20}" width="13" height="13" fill="${cut}"/>`)+'<rect x="88" y="91" width="20" height="18" fill="#1b2530"/><rect x="212" y="91" width="20" height="18" fill="#1b2530"/>',192,148),
+bound:P('pave','',plate(98)+plate(222,1),250,130),
+boundx:P('pave','',plate(160),128,128),
+grate:P('pave','','<path d="M42 42h236v116H42z" fill="#59636b"/><path d="M52 52h216v96H52z" fill="#151b21"/>'+rep(15,i=>`<path d="M${60+i*14.300} 52v96" stroke="#aeb7bd" stroke-width="5"/>`)+rep(3,i=>`<path d="M52 ${76+i*24}h216" stroke="#8d979f" stroke-width="5"/>`),256,134),
+tora:P('sky','',pole(160,88)+'<path d="M112 26h96v148h-96z" fill="#ffd21f"/>'+'<g clip-path="url(#cpT)">'+rep(6,i=>`<path d="M108 ${50+i*36}l104-46v18l-104 46z" fill="#1b2530"/>`)+'</g>'+'<path d="M182 26h26v148h-26z" fill="#1b2530" opacity=".18"/>',120,170),
+step:P('sky','',pole(160,76)+[[58,-1],[100,1],[142,-1]].map(([y,d])=>`<g transform="translate(160 ${y}) scale(${d} 1)"><path d="M36-7h50V7H36z" fill="#69737b"/><path d="M84-19h13v38H84z" fill="#4d565d"/><path d="M36-7h50v4H36z" fill="#aeb7bd"/></g>`).join(''),214,146),
+num:P('sky',pole(160,150),[[26,'#1f5fbf'],[104,'#0b7f6e']].map(([y,c])=>`<path d="M104 ${y}h112v70H104z" fill="#fff"/><path d="M114 ${y+15}h68" stroke="${c}" stroke-width="9"/><path d="M114 ${y+36}h92M114 ${y+54}h64" stroke="#1b2530" stroke-width="9"/>`).join(''),136,170),
+spi:P('sky','<path d="M0 60h320" stroke="#1b2530" stroke-width="5"/>','<path d="M-6 72h332" stroke="#1b2530" stroke-width="7"/><path d="M-6 108h332" stroke="#3d4a56" stroke-width="13"/><path d="M-6 122h332" stroke="#59636b" stroke-width="9"/>'+rep(11,i=>`<ellipse cx="${i*32}" cy="98" rx="13" ry="44" fill="none" stroke="#7d8790" stroke-width="8" transform="rotate(14 ${i*32} 98)"/>`),240,120),
+ball:P('sky','<path d="M0 82h320M0 122h320" stroke="#1b2530" stroke-width="5"/>'+ball(28,100,32,'#fff','#b8c3ca')+ball(292,100,32,'#fff','#b8c3ca'),'<path d="M70 100h180" stroke="#1b2530" stroke-width="6"/>'+ball(160,100,58,'#e5402f','#a32c1d'),140,140),
+tower:P('sky',gnd(186),rep(6,i=>{const y=22+i*28,w=y=>10+(y-22)*.32;const c=i%2?'#fff':'#e0301f';return`<g stroke="${c}" fill="none"><path stroke-width="8" d="M${160-w(y)} ${y}L${160-w(y+28)} ${y+28}M${160+w(y)} ${y}L${160+w(y+28)} ${y+28}"/><path stroke-width="4.500" d="M${160-w(y)} ${y}L${160+w(y+28)} ${y+28}M${160+w(y)} ${y}L${160-w(y+28)} ${y+28}M${160-w(y)} ${y}h${2*w(y)}"/></g>`})+'<path d="M160 6v18M100 50h120M88 106h144" stroke="#e0301f" stroke-width="7"/>',160,188),
+lamp:P('wall','<path d="M80 160h160v44H80z" fill="#6f98b8"/><path d="M34 66l34 14M26 110h36M286 66l-34 14M294 110h-36" stroke="#e01e1e" stroke-width="9"/>','<path d="M104 124h112v24H104z" fill="#59636b"/><path d="M110 124V98q0-46 50-46t50 46v26z" fill="#ef2b1e"/><path d="M186 61q24 10 24 37v26h-20z" fill="#a8160c"/><path d="M126 106q0-32 26-38" stroke="#ffb0a8" stroke-width="8" fill="none"/>',138,124),
+elev:P('wall','<path d="M30-4h260v208H30z" fill="#7d8790"/><path d="M44-4h232v208H44z" fill="#ece7da"/><path d="M44 204l50-36h132l50 36z" fill="#8d8776"/><path d="M250 74h16v58h-16z" fill="#59636b"/>','<path d="M96 36h128v128H96z" fill="#aeb7bd"/><path d="M104 44h112v112H104z" fill="url(#gGlass)"/><path d="M116 146l44-94h24l-44 94zM168 146l30-64h8l-30 64z" fill="#fff" opacity=".55"/><path d="M84 172h152" stroke="#59636b" stroke-width="9"/>',152,156),
+vent:P('sky',gnd(176),'<path d="M100 180V52q60-44 120 0v128z" fill="#e6eaec"/><path d="M184 30q20 6 36 22v128h-36z" fill="#9aa4ab"/>'+rep(6,i=>`<path d="M114 ${64+i*17}h58M196 ${64+i*17}h16" stroke="#3d4a56" stroke-width="9"/>`)+'<path d="M88 176h144v10H88z" fill="#69737b"/>',164,176),
+blk:P('conc','<path d="M0 34h320M0 166h320M40-4v38M200-4v38M40 166v38M200 166v38M56 34v132M264 34v132" stroke="#59554a" stroke-width="5"/>','<path d="M66 42h188v116H66z" fill="#d6d2c6"/><g fill="#4f4b42"><path d="M160 52l36 48-36 48-36-48z"/><path d="M80 52h58l-29 40zM182 52h58l-29 40zM80 148h58l-29-40zM182 148h58l-29-40z"/><path d="M76 66l24 34-24 34zM244 66l-24 34 24 34z"/></g><path d="M160 64l27 36-27 36-27-36z" fill="#bfe3f7"/>',210,138),
+sign:P('wall','','<path d="M112 12h96v24h-96zM112 164h96v24h-96z" fill="url(#gMetal)"/><g clip-path="url(#cpS)"><path d="M122 36h76v128h-76z" fill="#fff"/>'+rep(7,i=>`<path d="M122 ${22+i*46}l76-48v16l-76 48z" fill="#d9322a"/><path d="M122 ${45+i*46}l76-48v16l-76 48z" fill="#1f5fbf"/>`)+'<path d="M180 36h18v128h-18z" fill="#1b2530" opacity=".18"/><path d="M130 36h8v128h-8z" fill="#fff" opacity=".6"/></g>',124,188),
+noren:P('wall','<path d="M30 40h260v164H30z" fill="#8d6a43"/>'+rep(11,i=>`<path d="M${50+i*22} 40v164" stroke="#5b4027" stroke-width="4"/>`),'<path d="M14 30h292v12H14z" fill="#8d6a43"/>'+rep(3,i=>`<path d="M${28+i*90} 42h84v112q-42 10-84 0z" fill="#1d3f77"/>`)+'<g fill="none" stroke="#fff" stroke-width="9"><path d="M50 72h40M44 96h52M48 122h44M70 56v66" opacity=".55"/><path d="M136 72q26-14 44-6-26 12-36 28 28-8 22 8t-30 18q16 14 48 2"/><path d="M232 62q-4 34-12 62M250 76h32M266 62q6 42-6 60-18 4-14-10 14-10 36 12" opacity=".55"/></g>',96,126),
+gara:P('wall','<path d="M0 170h320v34H0z" fill="#cf3a2d"/><circle cx="40" cy="160" r="11" fill="#ffd21f"/><circle cx="286" cy="160" r="11" fill="#0b7f6e"/>','<path d="M84 180l28-90h14l-18 90zM236 180l-28-90h-14l18 90z" fill="#7b5a37"/><path d="M124 24h72l44 44v64l-44 44h-72l-44-44V68z" fill="#b87832"/><path d="M130 36h60l38 38v52l-38 38h-60l-38-38V74z" fill="#e9b770"/><path d="M160 100l54-38" stroke="#59636b" stroke-width="11"/><circle cx="160" cy="100" r="12" fill="#5b4027"/><circle cx="216" cy="61" r="12" fill="#d9322a"/><path d="M104 146h22v14h-22z" fill="#5b4027"/>',178,172),
+post:P('sky',gnd(178),'<path d="M136 150h48v36h-48z" fill="#69737b"/><path d="M92 14h136v146H92z" fill="#dc2a1f"/><path d="M206 14h22v146h-22z" fill="#a5180f"/><path d="M106 40h90v16h-90z" fill="#3c0c08"/><path d="M104 34h94v7h-94z" fill="#f77b71"/><path d="M106 76h90v68h-90z" fill="#fff"/><path d="M116 92h70M116 108h70M116 124h42" stroke="#69737b" stroke-width="6"/>',156,188),
+kou:P('sky',gnd(172)+'<circle cx="34" cy="120" r="58" fill="#3f9d63"/><circle cx="290" cy="116" r="62" fill="#3f9d63"/>','<path d="M88 164h144v24H88z" fill="#77756b"/><path d="M104 166V60q0-38 56-52 56 14 56 52v106z" fill="#b5b3a8"/><path d="M194 22q22 14 22 38v106h-22z" fill="#8b897f"/><circle cx="154" cy="46" r="14" fill="#69675d"/><path d="M138 62h32l7 40h-46zM136 70l-16-14M172 70l16-14M134 84l-16 12M174 84l14 12" fill="#69675d" stroke="#69675d" stroke-width="7"/>'+rep(3,i=>{const x=122+i*32;return`<circle cx="${x}" cy="124" r="10" fill="#4f4d45"/><path d="M${x-12} 156q0-24 12-24t12 24z" fill="#4f4d45"/>`}),162,188)
+};
+A.vsig0=A.vsig.replace(/#ff3b30|#5e4c12|#1a4b45/g,'#5f6b66').replace('#ffaaa3','#5f6b66'); /* 答えが見えないよう、色を消した絵 */
+Q.forEach((q,i)=>{q.it=L.find(x=>x[6]==i+1);q.p=['san','sode','fan','shi','zebra','dia','sheet','ring','sig','sou'][i]});
+for(const r of N){const x=L.find(l=>l[0].startsWith(r[7]));Q.push({lv:r[0],p:r[1],q:r[2],a:r[3],w:r.slice(4,7),n:x[0],e:r[8],s:r[9]?[r[9],r[10]]:[x[4],x[5]],it:x})}
+/* 英語：図鑑（Lと同じ順）[名前, 見た目, 説明] */
+const EL=[
+['Sleeve beam (sode-beam)','The rounded end of a guardrail','The long plate is called the "beam", and this is its sleeve. One of its jobs is to soften the impact when a car hits it.'],
+['Delineator','Round reflectors along the road','At night, headlights alone do not show the road well. A line of reflectors shows its width and curves.'],
+['Delineator with a windmill','Spinning blades by the road','Rubber wipers sit behind the blades. Each time the wind turns them, they wipe the reflector clean.'],
+['Lane separator (rubber pole)','A soft orange post','It makes the divisions of the road easy to see. Makers use other names too, such as "post cone".'],
+['Blinker light','A yellow light flashing on the median','It flashes so that drivers do not hit the median or the point where a road splits.'],
+['Chatter bar','Bumps set into the center line','"Chatter" means to rattle. Drivers who run onto it feel the shaking and hear the noise.'],
+["Cat's eye",'A shiny bump on the road','A bump with a reflector. It shows where the line is at night and keeps cars from drifting over.'],
+['O-ring marks','Donut-shaped dents on steep roads','They stop slipping. Rings about 14 cm wide are laid in wet concrete and taken out later.'],
+['Broom finish (hoki-me)','Fine lines in concrete','A large brush is dragged over the surface to make lines that stop slipping.'],
+['Grooving','Parallel grooves cut into the road','The grooves thin the film of water between tire and road. Lengthwise and crosswise cuts suit different places.'],
+['Striped crosswalk','No lines along the two sides','A version without side lines was added in 1992. It drains well, is less slippery, and is easier to repaint.'],
+['Wide-gap crosswalk','A crosswalk with fewer stripes','The widest allowed gap grew to 90 cm. The aim is a longer life and lower upkeep.'],
+['"Crosswalk ahead" marking','A white diamond on the road','It warns that a crosswalk with no signal is near. As a rule it is painted about 30 m before, and again farther back.'],
+['Road reflection mirror','A curve mirror','The name for mirrors that pass a certification test. The mirror bulges out, so cars look smaller and farther away.'],
+['Pedestrian barrier','A pipe fence on the sidewalk','It keeps people from crossing just anywhere. A guardrail, which stops cars, has a different job.'],
+['Bollard','A short post at a sidewalk entrance','It keeps cars out. The name first meant the posts in harbors that ships are tied to.'],
+['Bar tile','Tactile paving with lines','It shows which way to go. The formal Japanese name means "guide blocks for people with visual impairments".'],
+['Dot tile','Tactile paving with round dots','It says "take care" before stairs and crosswalks. Many are yellow because people with low vision can spot them.'],
+['Escort line','A bumpy strip inside a crosswalk','It helps people with visual impairments walk straight across.'],
+['Round manhole cover','Why is it not square?','A circle is equally wide in every direction, so the cover cannot fall in. It can also be rolled along.'],
+['Manhole cover patterns','The fine bumps on the cover','They are not only decoration. They stop slipping. Tokyo uses ginkgo leaves and black-headed gulls.'],
+['Handhole','A square cover like a small manhole','An access hole for power and phone cables. Nobody climbs in. Workers only reach in with their hands.'],
+['Parent-and-child manhole','A small cover inside a big one','A small cover for people joined with a big one for large machines.'],
+['Boundary marker','Arrows and crosses on the ground','It marks the edge of a plot of land. The arrow tip or the center of the cross is the exact point.'],
+['Subway air vent','A metal grating in the sidewalk','The wind from passing trains swaps the air underground.'],
+['Where red goes on a signal','Right on wide signals, top on tall ones','Japan drives on the left. Being nearer the middle of the road, the right side is less likely to be hidden by trees.'],
+['Vertical signal','Tall signals in snowy areas','Less snow piles up on top, so the lights stay visible and the weight does not break them.'],
+['Thin flat signal','A thin signal with no visors','It is light and stands up to strong wind. But it gives off little heat, so stuck snow melts slowly.'],
+['Guy-wire guard','A slanted yellow cover beside a utility pole','It covers the wire that holds the pole up. The wire is thin and strong, so hitting it is dangerous.'],
+['Utility pole marker','Yellow and black stripes on a pole','It makes the pole stand out day and night. The yellow parts reflect light.'],
+['Anti-poster sheet','A bumpy sheet around a pole','The bumps make it hard for posters to stick. A product first sold in 1967 is still in use.'],
+['Step bolt','Rods sticking out of a pole','Footholds for workers climbing the pole. The power company uses this name in its specifications.'],
+['Pole number plate','Small plates on a pole','They show who owns the pole. If there is one plate each from TEPCO and NTT East, the lower one is the owner.'],
+['Spiral hanger','A coil around the cables','The coil goes up first, and communication cables are passed through it later to keep them together.'],
+['Ball marker','Big balls on power lines','They show aircraft where the wires are. They are at least 50 cm wide, with colors such as red and white taking turns.'],
+['Daytime obstacle marking','Red and white towers and chimneys','It marks towers and the like that are 60 m or taller and hard to see by day. Aviation law requires it.'],
+['Fire brigade entry mark','A red upside-down triangle on a window','It marks the window that firefighters use to get in. It is mostly on the 3rd floor and above.'],
+['Red light at an emergency entrance','A red light that never goes off','It shows where firefighters can enter. It must always be lit, with a battery for power cuts.'],
+['Fire department connection','Two silver openings outside a building','Fire engines push water through here into the pipes inside, to fight fires on upper floors.'],
+['Elevator mirror','The mirror on the back wall','Wheelchair users who cannot turn around inside use it to check behind them as they back out.'],
+['Subway ventilation tower','An odd tower by the road','It swaps underground air for fresh air. The one at Iidabashi Station was designed by an architect.'],
+['Openwork block (sukashi block)','Blocks with holes in a wall','They let the wind through. Patterns have their own names, such as "diamond" and "blue ocean waves".'],
+["Barber's pole",'A spinning red, white and blue pole','There are several theories. A leading one says it comes from the rods and bandages of bloodletting, when barbers were also surgeons.'],
+['Hentaigana','Unreadable letters on a soba shop curtain','Old forms of hiragana that survive in words like "kisoba". Today\'s forms became standard in the Meiji era.'],
+['Arai-style rotary lottery machine','The rattling drum used in shop lotteries','Takuya Arai, who ran a clothing shop in Tokyo, invented it and got a patent in 1930.'],
+['Mail deposit box, type 13','The most common square mailbox','The formal name of a Japanese mailbox means "mail deposit box". Type 13 has a wide slot for thick mail.'],
+['Koshin tower','A stone that looks like a Jizo statue','Built out of the Koshin faith, which came from China. Some are carved with three monkeys or chickens.']
+];
+/* 英語：問題（Qと同じ順）[問題, 正解, はずれ×3, 解説] */
+const EQ=[
+['What does the red triangle on a window mean?','Firefighters can get in from here in a fire','People inside climb out here in a fire','The glass is strengthened for earthquakes','Window cleaners fix their platform here','It shows firefighters where to enter. You mostly see it on the 3rd floor and above.'],
+['What is the rounded end of a guardrail called in Japan?','Sleeve beam','Curl rail','End curl','Ear plate','The long plate is the "beam", and this end is its "sleeve". One of its jobs is to soften the impact.'],
+['What are these spinning blades by the road for?','Cleaning the reflector','Showing drivers how windy it is','Making power to light it up','Keeping birds from landing','Rubber wipers sit behind the blades. Each turn wipes the face of the reflector.'],
+['What is the yellow cover beside a utility pole called?','Guy-wire guard','Ground cover','Cable sleeve','Post protector','Inside is the guy wire that holds the pole up. It is thin and strong, so it is covered for safety.'],
+['Why do crosswalks have no lines along the sides?','Water drains, so it is less slippery','The lines were too bright at night','Bicycles kept riding along the lines','They looked like railroad tracks','Older crosswalks looked like ladders. Water collected inside the boxes, so today\'s form was added in 1992.'],
+['What does a white diamond on the road tell drivers?','There is a crosswalk ahead','The road gets narrow ahead','There is a priority road ahead','A lane ends ahead','It warns of a crosswalk with no signal. As a rule it is painted about 30 m before, and again 10 to 20 m farther back.'],
+['What is the bumpy sheet around a utility pole for?','Making it hard to put up posters','Softening the blow if a car hits it','Helping workers climb','Stopping cracks in the concrete','Posters do not stick well to the bumps. A product first sold in 1967 is still in use.'],
+['Why are steep roads with ring marks made of concrete?','Asphalt is hard to press flat on a steep slope','Asphalt melts on steep slopes in summer','Concrete is cheaper to build with','Concrete is quicker to finish','Asphalt must be pressed by a roller, which is hard on a steep slope. The rings stop slipping.'],
+['Why is red on the far right of a wide signal in Japan?','It is near the middle of the road and harder to hide','Right-handed people notice it sooner','The lights go from shortest to longest','A tall signal was tipped to the right','Japan drives on the left, so the right side is nearer the middle of the road. Trees are less likely to hide it there.'],
+['What are the silver openings outside a building for?','Pushing water in from a fire engine','Filling a fire engine from the building','Pumping rainwater out of the basement','Filling the water tank on the roof','Firefighters connect hoses here and send water into the pipes inside, to fight fires on upper floors.'],
+
+['What is the long plate of a guardrail called?','Beam','Wing','Shield','Lane','The plate is the "beam". That is why its end is the "sleeve beam".'],
+['What are the round reflectors along the road for?','Showing the shape of the road at night','Measuring how fast cars go','Keeping animals away','Marking road works','They bounce headlights back and show how wide the road is and how it curves.'],
+['What are the round reflectors along the road called?','Delineators','Road beacons','Guide mirrors','Side reflectors','The Japanese name means "sign that leads the eyes".'],
+['Except on curves, how far apart are reflectors on expressways in Japan?','50 m','20 m','80 m','100 m','Because the gap is fixed, drivers can also use them to judge the distance to the car ahead.'],
+['What is the orange post on the road called?','Lane separator','Speed control post','Route guide post','Traffic control stick','It is also called a rubber pole or a post cone.'],
+['What are orange posts on the road for?','Making road divisions easy to see','Measuring how deep the snow is','Checking how tall a car is','Giving walkers something to hold','They show where lanes and merges divide. With reflectors on them, they also work at night.'],
+['Why are the orange posts soft?','They do little damage if a car hits them','They sway in the wind and catch the eye','They shed rain better','They are easy to take off and wash','They are made of a flexible material so that cars are not damaged.'],
+['What is the flashing yellow light on the median for?','Warning drivers not to hit it','Showing when the signal will change','Showing that traffic is heavy','Showing that road works are on','It keeps cars from hitting the median or the point where a road splits.'],
+['What is the flashing yellow light on the median called?','Blinker light','Caution lamp','Center flasher','Alert pole','It marks the place where a road splits in two.'],
+['What happens when you drive onto the bumps on the center line?','Noise and shaking warn you','A photo is taken','Your headlights turn on','Your tires lose air','They alert drivers who look away or doze off and begin to cross the line.'],
+['What are the bumps set into the center line called?','Chatter bars','Center blocks','Bump stones','Line stoppers','Most are cast aluminum. Some are rubber or concrete.'],
+['What does the "chatter" in "chatter bar" refer to?','A rattling noise','Reflecting light','Splitting a road','Slowing down','The noise and shaking you feel gave it its name.'],
+['What are the shiny bumps on the road called?',"Cat's eyes",'Fox eyes','Firefly blocks','Star marks','They have reflectors and shine at night like the eyes of a cat.'],
+['What are the shiny bumps on the road for?','Showing where the line is at night','Counting the cars that pass','Marking water pipes','Melting snow','They show the center line in the dark and keep cars from crossing it.'],
+['What are the round dents on steep roads for?','Stopping slips','Weighing cars','Holding rain to cool the road','Showing how long the slope is','They keep walkers, bicycles and cars from slipping on the slope.'],
+['How are the round dents on steep roads made?','Rings are laid in wet concrete and removed later','A machine grinds circles after it sets','A roller with round shapes is used','Round stones are laid and baked in','Workers line up the rings neatly and take them out once the concrete has set.'],
+['About how wide are the rings used to make the dents?','14 cm','5 cm','30 cm','45 cm','They are called "O-rings".'],
+['What are the fine lines in concrete called in Japan?','Broom lines','Bamboo-blind lines','Wave lines','Fish-scale lines','A large brush is dragged over the surface. The Japanese name is "hoki-me".'],
+['What are the fine lines in concrete for?','Stopping slips','Storing heat from the sun','Making cracks easy to find','Keeping weeds from growing','They make the surface rough so that it is less slippery.'],
+['What are the thin grooves cut into a road for?','Thinning the water film to stop slips','Collecting fallen leaves','Running cables underground','Measuring lane width','They keep tires from floating on the water when it rains.'],
+['What is cutting thin grooves into a road called?','Grooving','Striping','Slitting','Line cutting','Lengthwise grooves suit gentle curves. Crosswise grooves suit steep slopes and the like.'],
+['When was the crosswalk with no side lines added in Japan?','1992','1964','1978','2005','Before that, crosswalks had a line along each side.'],
+['Old crosswalks had lines on both sides. What shape are they compared to?','A ladder','A zigzag lottery game','A fish bone','Stairs','Today\'s pattern is called "zebra", after the animal.'],
+['When did Japan get its first crosswalk?','1920','1890','1946','1964','It was for crossing streetcar tracks and had only two lines.'],
+['Why do some crosswalks have fewer stripes?','They last longer and cost less to keep up','They are harder for drivers to see','They let bicycles go faster','They make crossing quicker','Wider gaps mean fewer stripes, so repainting is easier too.'],
+['What is the widest gap allowed between crosswalk stripes in Japan?','90 cm','60 cm','120 cm','150 cm','It used to be fixed at 45 to 50 cm.'],
+['About how far is the nearer diamond from the crosswalk?','30 m','10 m','80 m','100 m','Within these 30 m, passing another car is also not allowed.'],
+['Diamonds are painted before what kind of crosswalk?','One with no signal','One under a footbridge','One beside a railroad crossing','One used only at night','With no signal, it is easy to miss, so drivers are told early.'],
+['How long is the diamond mark on the road?','5 m','1 m','3 m','10 m','It is 1.5 m wide. It is long and thin so that it can be seen from a moving car.'],
+['What is the formal name of a curve mirror in Japan?','Road reflection mirror','Junction check mirror','Safety convex mirror','Traffic support mirror','Mirrors that pass tests for strong wind, impact and so on get this name.'],
+['How does a car look in a curve mirror?','Smaller and farther than it is','Bigger and closer than it is','Exactly the same size','Upside down','A car that looks far away may already be close.'],
+['What shape is the surface of a curve mirror?','It bulges out in the middle','It dips in the middle','It is perfectly flat','It is wavy','A bulging mirror can show a wide area on a small surface.'],
+['Where are curve mirrors said to have started?','On a railroad curve','On a mountain pass','In a harbor warehouse','In a factory aisle','There are several stories. One says a mirror was set up on a railroad curve in the 1960s.'],
+['What is the pipe fence on the sidewalk for?','Keeping people from crossing the road there','Parking bicycles','Sitting down to rest','Stopping a car in a crash','Its job is different from a guardrail, which stops cars.'],
+['What is the pipe fence on the sidewalk called?','Pedestrian barrier','Vehicle barrier','Traffic divider','Sidewalk guard','It keeps people from crossing the road wherever they like.'],
+['What are short posts at a sidewalk entrance called?','Bollards','Pylons','Pilotis','Ballasts','They share their name with the posts that ships are tied to.'],
+['What are short posts at a sidewalk entrance for?','Keeping cars out','Tying up dogs','Measuring the width of the path','Resting your bags','They are spaced so that people can pass but cars cannot.'],
+['What were bollards first used for?','Tying up ships','Tying up horses','Flying flags','Holding lamps','They are the posts you see in harbors.'],
+['What do yellow tiles with lines mean?','Go this way','Stop here','Stairs ahead','Shop entrance','People follow the lines with their feet or a white cane.'],
+['What does the formal Japanese name for tactile paving mean?','Guide blocks for people with visual impairments','Priority blocks for people with visual impairments','Blocks to keep walkers safe','Blocks to show sidewalk directions','There are two kinds: one with lines and one with dots.'],
+['Which country did tactile paving come from?','Japan','The UK','The US','Germany','Seiichi Miyake came up with it in 1965. It is now an international standard.'],
+['In which prefecture was tactile paving first laid?','Okayama','Hiroshima','Hyogo','Fukuoka','It was laid on March 18, 1967, at a junction in what is now Naka Ward, Okayama City.'],
+['What do yellow tiles with round dots mean?','Take care ahead','Go straight','Turn right','A station is near','You find them before stairs and crosswalks, and where the path splits.'],
+['Why are many tactile tiles yellow?','People with low vision can spot them','They glow by themselves at night','They do not show dirt','It is the cheapest paint','The difference in brightness from the ground around them shows where they are.'],
+['What is the bumpy strip inside a crosswalk for?','Helping people who cannot see walk straight','Helping bicycles ride straight','Showing cars where to stop','Letting rain run off the middle','It continues the marks you can feel with your feet across the road.'],
+['Why are manhole covers round?','They cannot fall into the hole','They spin when cars pass','They let water pressure out','The ladder inside is round','A circle is equally wide in every direction. A square one could fall in at an angle.'],
+['What are manhole covers in Japan made of?','Ductile cast iron','Stainless steel','Aluminum','Copper','It is a tough iron mixed with other materials, and it can carry heavy vehicles.'],
+['What are the bumps on a manhole cover for?','Stopping slips','Making less noise','Making the cover lighter','Collecting rain','Even the pretty patterns help stop slipping.'],
+['Which tree is in the pattern of Tokyo\'s manhole covers?','Ginkgo','Zelkova','Pine','Cedar','The ginkgo is the official tree of Tokyo.'],
+['Which bird is in the pattern of Tokyo\'s manhole covers?','Black-headed gull','Sparrow','Swallow','Pigeon','This gull is the official bird of Tokyo.'],
+['What is a small cover that looks like a manhole called?','Handhole','Mini manhole','Cable box','Service hole','It is for checking power cables, phone cables and the like.'],
+['Why is a "handhole" called that?','Workers only put their hands in','You lift the cover by hand','It is as big as your palm','The cover is made by hand','A person goes into a manhole. Only hands go into a handhole.'],
+['What is a small cover inside a big one called in Japan?','Parent-and-child manhole','Twin manhole','Double manhole','Stacked manhole','It joins a large cover and a small one.'],
+['What is the big cover of a parent-and-child manhole for?','Putting in large machines','Letting two people in at once','Draining more rain','Changing the air','People normally use the small cover.'],
+['What do arrows and crosses on the ground show?','The edge of a plot of land','Which way is north','Which way the water pipe runs','Which way to escape','They are made of stone, concrete, metal and so on.'],
+['What are arrow and cross marks on the ground called?','Boundary markers','Compass markers','Location markers','Passage markers','They are important marks that show where land or a road ends.'],
+['On a cross mark, where exactly is the boundary?','The center of the cross','The top of the cross','The lower right corner','The outer frame','On an arrow mark, it is the tip of the arrow.'],
+['Why does air blow up from a metal grating in the sidewalk?','The subway is changing its air','The sidewalk is heated in winter','The wet road is being dried','Shops below are being cooled','The wind from passing trains swaps the air without any extra power.'],
+['On a tall signal in Japan, what color is at the top?','Red','Green','Yellow','It is not fixed','High up, it blends in less with its surroundings and is easier to see.'],
+['Where can red be on a wide signal in countries that drive on the right?','On the far left','In the middle','On another pole','On the back','When you drive on the right, the left side is nearer the middle of the road.'],
+['Why do snowy areas have tall signals?','Less snow piles up on them','They use less power','Snowplows can pass more easily','The bulbs last in the cold','The top is small, so little snow collects and its weight does not break the signal.'],
+['What is the weak point of thin signals on snowy days?','Snow on them melts slowly','They bend under the weight','The colors change','The sound stops','They give off little heat. Heaters and other fixes are being tried.'],
+['What is a thin signal with no visors called in Japan?','Thin flat signal','Energy-saving panel signal','Light slim signal','LED board signal','It is light, takes up little space, and stands up to strong wind.'],
+['What is inside the yellow cover beside a utility pole?','A wire that holds the pole up','A phone line to a house','A rainwater pipe','A lightning cable','It pulls the pole at an angle so that it does not fall.'],
+['What is the slanted wire that holds up a pole called?','Guy wire','Trunk line','Side line','Service drop','That is why its cover is a "guy-wire guard".'],
+['What are the yellow and black stripes on a pole for?','Making it stand out to prevent crashes','Warning of high voltage','Announcing road works','Showing how tall the pole is','Gray poles blend into the town, so bright colors are wrapped around them.'],
+['What are the yellow and black stripes on a pole called?','Utility pole marker','Pole protection belt','Warning reflector band','Crash prevention sheet','It tells walkers and drivers where the pole is.'],
+['What happens to the yellow parts of the pole marker at night?','They reflect headlights','They light up with electricity','They turn red','They get warm','The yellow parts are reflectors, so you notice the pole in the dark.'],
+['When was the anti-poster sheet first sold?','1967','1923','1985','2001','It is tough and lasts long, so you still see it around town.'],
+['What are the rods sticking out of a utility pole for?','Letting workers climb','Winding cables around','Hanging signs','Giving birds a rest','Workers step on them when they check or repair the lines.'],
+['What are the rods sticking out of a utility pole called?','Step bolts','Ladder pins','Climbing nails','Lift hooks','They are bolts that can be taken off and put back.'],
+['What can you learn from the small plates on a utility pole?','Who owns the pole','How much power is used','When the next power cut is','How long the cables are','Some poles belong to the power company and others to NTT.'],
+['A pole has plates from both TEPCO and NTT East. Who owns it?','The company on the lower plate','The company on the upper plate','The company with the bigger plate','The company with the newer plate','If there is only one plate, that company owns the pole.'],
+['What is the coil around the cables for?','Holding communication cables together','Making the power stronger','Cooling the cables','Measuring the cables','The coil goes up first, and cables can be passed through it later.'],
+['What are the big balls on power lines for?','Showing aircraft where the wires are','Attracting lightning','Storing electricity','Balancing the weight of the wires','Wires are hard to see from the sky, so colored balls make them stand out.'],
+['How wide must the balls on power lines be, at least?','50 cm','5 cm','15 cm','200 cm','Red and white, or orange and white, take turns along the wire.'],
+['Why are some towers red and white?','So aircraft can see them by day','To stop the steel from rusting','To measure height from far away','They are the owner\'s colors','It is a daytime marking set by aviation law. At night, lights do the job.'],
+['From what height is red and white marking required in Japan?','60 m','20 m','100 m','150 m','It covers towers, chimneys and the like that are 60 m or taller and hard to see from the air by day.'],
+['From which floor up do you mostly see the red triangle?','3rd floor','1st floor','6th floor','10th floor','It covers floors up to 31 m high. Higher floors use emergency elevators and the like.'],
+['What does a red light on the outside of a building mark?','Where firefighters can enter','Where a police officer is','That the parking lot is full','That the elevator has stopped','In a fire, it shows where firefighters can get in from outside.'],
+['What happens to that red light in a power cut?','A battery keeps it on','It goes off at once','It turns blue','It makes a loud sound','By rule, it has a battery that keeps it lit for 30 minutes.'],
+['What are the silver openings outside a building called?','Fire department connection','Fire hose outlet','Water intake','Drain outlet','Fire engines send water in here. The outlets where it comes out are inside the building.'],
+['What is the mirror at the back of an elevator for?','Helping wheelchair users see behind them','Checking how you look','Making the space look bigger','Reminding you of things you left','When there is no room to turn, they use the mirror to back out safely.'],
+['What are the odd towers near subways for?','Swapping the air underground','Telling trains the time','Storing rainwater','Sending radio waves','Some were designed by architects, like the one at Iidabashi Station.'],
+['What are blocks with holes in a wall called in Japan?','Openwork blocks','Wind-hole blocks','Flower blocks','Lattice blocks','They let the wind through. Many patterns have their own names.'],
+['What is the red, white and blue sign at a barber shop called?',"Barber's pole",'Barber lamp','Tricolor light','Spiral signboard','In Japan it is called a "sign pole". A leading theory traces it to rods and bandages used in old treatments.'],
+['What are the unreadable letters on a soba shop curtain?','Old forms of hiragana','Chinese characters','A secret code of the shop','The mark of a temple','They are called hentaigana. Today\'s hiragana became standard in the Meiji era.'],
+['What is the formal name of the rattling lottery drum?','Arai-style rotary lottery machine','Fukudama-style rotary drawer','Maruyama-style ball dropper','Shopping street drawing box','Takuya Arai, who ran a clothing shop, invented it. He got a patent in 1930.'],
+['What does the formal Japanese name for a mailbox mean?','Mail deposit box','Mail drop box','Mail pickup box','Mail collection bin','The square one you see most often is called "type 13".'],
+['Which animal is often carved on Koshin towers?','Monkey','Fox','Rabbit','Turtle','They are the three monkeys: see no evil, hear no evil, speak no evil. Some have chickens too.']
+];
+const ES={'くるまのニュース':'Kuruma News','乗りものニュース':'Norimono News','ウォーカープラス':'Walkerplus','カーミー':'CarMe','ヤングマシン':'Young Machine','神奈川新聞':'Kanagawa Shimbun','大田区':'Ota City, Tokyo','埼玉県':'Saitama Prefecture','国土交通省 中部地方整備局':'MLIT Chubu Regional Bureau','ニュースイッチ':'Newswitch','東京電力パワーグリッド':'TEPCO Power Grid','NTT東日本':'NTT East','国土交通省':'MLIT','ヨムーノ':'Yomuno','福岡市消防局':'Fukuoka City Fire Bureau','神戸市':'Kobe City','NEWSポストセブン':'News Post Seven','名古屋市':'Nagoya City','モーターファン':'Motor Fan','岡山大学':'Okayama University'};
+const CT=[...new Set(L.map(x=>x[2]))],CP=['mirror','manp','sig','tora','san','post'];
+
+const pic=q=>`<svg class="pic" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${A[q.p]}</svg>`;
+
+/* 状態 */
+/* ans：0=正解を選んだ、1〜3=はずれ、4=自分で考えて合っていた、5=違っていた */
+let S={ans:Q.map(()=>null),ctx:'',find:'',en:false,think:false,memo:{}},open=false,seen=null; /* open=すべての問題を開いているか（最初は閉じる） */
+const save=()=>{try{localStorage.setItem('machi-are',JSON.stringify(S))}catch(e){}};
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let O=Q.map(()=>mix([0,1,2,3]));
+const t=(ja,en)=>S.en?en:ja,li=x=>L.indexOf(x);
+const star=n=>`<i class="st" aria-hidden="true">${'★'.repeat(n+1)+'☆'.repeat(2-n)}</i>`;
+const qt=i=>t(Q[i].q,EQ[i][0]),opt=(i,j)=>t(j?Q[i].w[j-1]:Q[i].a,EQ[i][1+j]),ex=i=>t(Q[i].e,EQ[i][5]),nm=i=>t(Q[i].n,EL[li(Q[i].it)][0]),lv=n=>t(LV[n],LE[n]),ct=c=>t(c,CE[CT.indexOf(c)]),src=x=>t(x,ES[x]||x),nq=n=>t(n+'問',n==1?'1 question':n+' questions');
+const done=i=>S.ans[i]!==null,right=i=>S.ans[i]===0||S.ans[i]===4,mark=i=>done(i)?right(i)?t('正解','Correct'):t('不正解','Wrong'):'';
+const all=Q.map((_,i)=>i),STEP=16,pages={};
+/* lv1〜3（難易度）と cat1〜6（場所）の問題番号 */
+const set=k=>{const m=/^(lv|cat)(\d)$/.exec(k),n=m?m[2]-1:-1;return!m?null:m[1]=='lv'?LV[n]&&{name:lv(n),key:'',c:n,ids:all.filter(i=>Q[i].lv==n)}:CT[n]&&{name:ct(CT[n]),key:CT[n],c:-1,ids:all.filter(i=>Q[i].it[2]==CT[n])}};
+const next=(ids,i)=>{const p=ids.indexOf(i);return ids.map((_,k)=>ids[(p+1+k)%ids.length]).find(k=>!done(k))};
+const ctx=i=>{const s=set(S.ctx);return s&&s.ids.includes(i)?S.ctx:'lv'+(Q[i].lv+1)};
+const now=new Date,D=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5);
+
+/* 部品 */
+const card=i=>`<a href="#q${i+1}">${pic(Q[i])}<span class="chip">${star(Q[i].lv)}${lv(Q[i].lv)}</span><p>${esc(qt(i))}</p><small>${ct(Q[i].it[2])}<b>${mark(i)}</b></small></a>`;
+const row=i=>`<li><a href="#q${i+1}">${pic(Q[i])}<span>${esc(qt(i))}<small>${ct(Q[i].it[2])}${done(i)?t('・',' / ')+mark(i):''}</small></span></a></li>`;
+const zk=x=>{const i=all.find(k=>Q[k].it==x),e=EL[li(x)];return`<article>${pic(Q[i])}<div><p class="lk">${esc(t(x[1],e[1]))}</p><h3>${esc(t(x[0],e[0]))}</h3></div><p class="d">${esc(t(x[3],e[2]))}</p><p class="m"><a href="#q${i+1}">${t('問題を解く','Try the question')}</a><a href="${x[4]}" target="_blank" rel="noopener">${t('出典：','Source: ')}${esc(src(x[5]))}</a></p></article>`};
+const cards=(box,ids,k)=>{const n=pages[k]||STEP;$(box).innerHTML=ids.slice(0,n).map(card).join('');const b=$(box).nextElementSibling;b.hidden=ids.length<=n;b.firstElementChild.dataset.more=k};
+/* 答える欄：四択 または 自分で考える */
+const body=(i,ids,back)=>{const a=S.ans[i],d=a!==null,n=next(ids,i),memo=(S.memo[i]||'').trim();
+ const why=`<h3>${esc(nm(i))}</h3><p>${esc(ex(i))}</p><p class="src">${t('出典：','Source: ')}<a href="${Q[i].s[0]}" target="_blank" rel="noopener">${esc(src(Q[i].s[1]))}</a></p>`;
+ const acts=`<div class="acts"><a class="btn k go" href="#${n===undefined?back:'q'+(n+1)}">${n===undefined?t('結果を見る','See results'):t('次の問題','Next question')}</a><button class="btn" data-redo="${i}">${t('もう一度','Try again')}</button></div>`;
+ if(!S.think)return`<div class="opts">${O[i].map(j=>`<button data-i="${i}" data-o="${j}" ${d?'disabled':''} class="${!d?'':j==0?'o':j==a?'x':''}"><span>${esc(opt(i,j))}</span>${!d?'':j==0?`<b>${t('正解','Correct')}</b>`:j==a?`<b>${t('不正解','Wrong')}</b>`:''}</button>`).join('')}</div>${d?`<div class="exp" aria-live="polite">${why}${acts}</div>`:''}`;
+ if(!d&&seen!==i)return`<div class="think"><label for="memo${i}">${t('自分の答え','Your answer')} <small>${t('書かずに考えるだけでも大丈夫','Writing it down is optional')}</small></label><textarea id="memo${i}" data-memo="${i}">${esc(S.memo[i]||'')}</textarea><button class="btn k" data-show="${i}">${t('答えを見る','Show the answer')}</button></div>`;
+ return`<div class="res"><p class="lab">${t('答え','Answer')}</p><p class="big" tabindex="-1">${esc(opt(i,0))}</p>${memo?`<p class="lab">${t('自分の答え','Your answer')}</p><p class="me">${esc(memo)}</p>`:''}<div class="exp">${why}</div>${d?`<p class="src" style="margin-top:14px"><b class="${right(i)?'ok':'ng'}">${right(i)?t('合っていた','You got it'):t('違っていた','You missed it')}</b></p>${acts}`:`<p style="margin-top:14px;font-weight:700">${t('自分の答えは合っていた？','Did you get it right?')}</p><div class="two2"><button class="btn" data-i="${i}" data-o="4">${t('合っていた','Yes')}</button><button class="btn" data-i="${i}" data-o="5">${t('違っていた','No')}</button></div>`}</div>`};
+
+/* 画面 */
+const box=(i,ids,back,h)=>{const q=Q[i];return`<div>${pic(q)}<div class="t"><div class="meta"><span class="chip">${star(q.lv)}${lv(q.lv)}</span>${ct(q.it[2])}</div><${h} tabindex="-1">${esc(qt(i))}</${h}></div></div><div class="a">${body(i,ids,back)}</div>`};
+const day=()=>{const i=D%Q.length,k='lv'+(Q[i].lv+1);$('#day').innerHTML=box(i,set(k).ids,k,'h2')};
+const allq=()=>{$('#tgl').textContent=open?t('閉じる','Close'):t('問題を開く','Open the list');$('#tgl').setAttribute('aria-expanded',open);cards('#allc',open?LV.flatMap((_,l)=>set('lv'+(l+1)).ids):[],'all')};
+const home=()=>{
+ $('#date').textContent=now.toLocaleDateString(t('ja-JP','en-US'),{month:'long',day:'numeric',weekday:'long'});day();
+ $('#cols').innerHTML=LV.map((l,n)=>{const{ids}=set('lv'+(n+1)),d=ids.filter(done).length,u=ids.map((_,k)=>ids[(D+n*12+k)%ids.length]),s=[...u.filter(i=>!done(i)),...u.filter(done)].slice(0,4),f=ids.find(i=>!done(i));
+  return`<div class="col"><header><div><h3>${star(n)}${lv(n)}</h3><span><b>${d}</b> / ${ids.length}${t('問','')}</span></div><div class="prog"><i style="width:${d/ids.length*100}%"></i></div></header><ul class="rows">${s.map(row).join('')}</ul><footer><a href="#${f===undefined?'lv'+(n+1):'q'+(f+1)}" data-ctx="lv${n+1}">${f===undefined?t('結果を見る','See results'):d?t('続きから解く','Continue'):t('最初から解く','Start')}</a><a href="#lv${n+1}">${t('一覧を見る','See the list')}</a></footer></div>`}).join('');
+ $('#cats').innerHTML=CT.map((c,n)=>`<a href="#cat${n+1}">${pic({p:CP[n]})}<div>${ct(c)}<small>${nq(set('cat'+(n+1)).ids.length)}</small></div></a>`).join('');
+ $('#pick').innerHTML=Array.from({length:6},(_,k)=>zk(L[(D*6+k)%L.length])).join('');allq()};
+const quiz=i=>{const q=Q[i],k=ctx(i),s=set(k),d=s.ids.filter(done).length;
+ $('#crumb').innerHTML=`<a href="#home">${t('トップ','Home')}</a> ＞ <a href="#${k}">${s.name}</a> ＞ ${t(s.ids.indexOf(i)+1+'問目','No. '+(s.ids.indexOf(i)+1))}`;
+ $('#qm').innerHTML=`<div class="dbox">${box(i,s.ids,k,'h1')}</div>`;
+ const re=[...all.filter(x=>x!=i&&Q[x].it==q.it),...all.filter(x=>x!=i&&Q[x].it!=q.it&&Q[x].it[2]==q.it[2]).map((_,n,a)=>a[(n+i)%a.length])].slice(0,4);
+ $('#side').innerHTML=`<section><h2>${s.name}<small>${d} / ${s.ids.length}</small></h2><div class="sq">${s.ids.map((x,n)=>`<a href="#q${x+1}" class="${done(x)?right(x)?'o':'x':''}"${x==i?' aria-current="true"':''} aria-label="${n+1} ${mark(x)}">${n+1}</a>`).join('')}</div></section><section><h2>${t('近くの問題','Related questions')}</h2><ul class="rows">${re.map(row).join('')}</ul></section>`};
+const list=k=>{const s=set(k),h=$('#lt'),B='--c:var(--blue);--t:#fff';$('#lz').innerHTML='';
+ if(k=='search'){const f=S.find.trim().toLowerCase(),hit=x=>x.join(' ').toLowerCase().includes(f),ids=f?all.filter(i=>{const x=li(Q[i].it);return hit([Q[i].q,Q[i].it[1],Q[i].it[2],EQ[i][0],EL[x][1]])}):[],z=f?L.filter((x,n)=>hit([...x.slice(0,4),...EL[n]])):[];
+  h.className='ttl';h.style=B;h.innerHTML=`<div class="in"><h1>${f?t(`「${esc(S.find.trim())}」`,`"${esc(S.find.trim())}"`):t('探す','Search')}</h1><p>${!f?t('言葉を入れてください','Type a word to search'):ids.length+z.length?t(`問題 <b>${ids.length}</b>問、図鑑 <b>${z.length}</b>種類`,`Questions: <b>${ids.length}</b>, guide entries: <b>${z.length}</b>`):t('見つかりませんでした。別の言葉で探してください。','Nothing found. Try another word.')}</p></div>`;
+  cards('#lc',ids,k);if(z.length)$('#lz').innerHTML=`<div class="hd"><h2>${t('図鑑','Guide')}</h2></div><div class="zk">${z.map(zk).join('')}</div>`;return}
+ const d=s.ids.filter(done),n=s.ids.find(i=>!done(i)),N=s.ids.length,R=d.filter(right).length;h.className='ttl';h.style=B;
+ h.innerHTML=`<div class="in"><h1 tabindex="-1">${s.c<0?'':star(s.c)}${s.name}</h1><p>${d.length==N?t(`<b>${N}</b>問中 <b>${R}</b>問 正解`,`<b>${R}</b> of <b>${N}</b> correct`):t(`<b>${d.length}</b> / ${N}問 回答ずみ`,`<b>${d.length}</b> of ${N} answered`)}</p><div class="bs">${n===undefined?'':`<a class="btn k" data-ctx="${k}" href="#q${n+1}">${d.length?t('続きから解く','Continue'):t('最初から解く','Start')}</a>`}${d.length?`<button class="btn" data-reset="${k}">${t('やり直す','Start over')}</button>`:''}</div></div>`;
+ cards('#lc',s.ids,k);if(s.c<0)$('#lz').innerHTML=`<div class="hd"><h2>${t(s.name+'の図鑑','Guide: '+s.name)}</h2></div><div class="zk">${L.filter(x=>x[2]==s.key).map(zk).join('')}</div>`};
+/* 決まった文字（data-en つき）と、上下のメニュー */
+const frame=()=>{document.documentElement.lang=t('ja','en');document.title=t('Quiz: 街のアレ','Quiz: Street Things');
+ for(const e of document.querySelectorAll('[data-en]')){e.dataset.ja??=e.textContent;e.textContent=t(e.dataset.ja,e.dataset.en)}
+ const f=$('#find');f.dataset.ja??=f.placeholder;f.placeholder=t(f.dataset.ja,f.dataset.enp);
+ $('#rnd').innerHTML=t('ランダム<span>に1問</span>','Random<span>&nbsp;question</span>');$('#lang').textContent=t('English','日本語');$('#lang').lang=t('en','ja');
+ for(const e of document.querySelectorAll('[data-seg]')){e.setAttribute('role','group');e.setAttribute('aria-label',t('答え方','How to answer'));e.innerHTML=`<button data-think="0" aria-pressed="${!S.think}">${t('四択','4 choices')}</button><button data-think="1" aria-pressed="${S.think}">${t('自分で考える','Think it out')}</button>`}
+ $('#nav').innerHTML=`<a href="#home">${t('トップ','Home')}</a>`+CT.map((c,n)=>`<a href="#cat${n+1}">${ct(c)}<small>${set('cat'+(n+1)).ids.length}</small></a>`).join('')+`<a href="#zukan">${t('図鑑','Guide')}<small>${L.length}</small></a>`;
+ $('#fl').innerHTML=LV.map((_,n)=>`<li><a href="#lv${n+1}">${star(n)}${lv(n)}</a></li>`).join('');$('#fc').innerHTML=CT.map((c,n)=>`<li><a href="#cat${n+1}">${ct(c)}</a></li>`).join('');
+ $('#zall').innerHTML=CT.map(c=>`<section class="sec"><div class="hd"><h2>${ct(c)}</h2><p>${t(L.filter(x=>x[2]==c).length+'種類',L.filter(x=>x[2]==c).length+' entries')}</p></div><div class="zk">${L.filter(x=>x[2]==c).map(zk).join('')}</div></section>`).join('')};
+
+/* 公開前に書き込むところ。空のままだと、ページに黄色で「未記入」と出る */
+const SITE={
+ owner:'',    /* 運営者の名前（ハンドルネームでもよい） */
+ contact:'',  /* 問い合わせ先（メールアドレスか、フォームのURL） */
+ host:'',     /* サイトを置くサービスの名前（例：Netlify、GitHub Pages） */
+ since:''     /* 公開日（例：2027年1月10日） */
+};
+const fill=(k,ja,en)=>SITE[k]?/^https?:/.test(SITE[k])?`<a href="${esc(SITE[k])}">${esc(SITE[k])}</a>`:esc(SITE[k]):`<span class="blank">${t('未記入：'+ja,'To fill in: '+en)}</span>`;
+/* このサイトについて・プライバシーポリシー：[見出し, 英語の見出し, 本文, 英語の本文] */
+const PAGES={
+about:{title:['このサイトについて','About this site'],body:()=>[
+['このサイト','This site','<p>街で毎日見ているのに、名前も理由も知らないものを、クイズと図鑑で紹介するサイトです。無料で、会員登録なしで使えます。</p>','<p>A quiz and picture guide to things you see every day in Japanese towns without knowing their names or reasons. It is free, and you do not need an account.</p>'],
+['運営者と問い合わせ先','Who runs it and how to get in touch',`<ul><li>運営者：${fill('owner','運営者の名前','name')}</li><li>問い合わせ先：${fill('contact','メールアドレスかフォーム','email or form')}</li></ul><p>まちがいを見つけたら、問題の番号と一緒に教えてください。確かめて直します。</p>`,`<ul><li>Run by: ${fill('owner','','name')}</li><li>Contact: ${fill('contact','','email or form')}</li></ul><p>If you find a mistake, please tell us with the question number. We will check it and fix it.</p>`],
+['内容の正確さ','Accuracy','<p>内容は、官公庁や会社の資料、ニュースサイトの記事などをもとに書き、出典をつけています。それでも、まちがいや古い情報が残っていることがあります。基準や設置のしかたは、地域や時期でも変わります。工事、防災、法律などの判断には使わず、公式の資料を確かめてください。</p><p>このサイトを使って起きた損害について、運営者は、わざと、または大きな不注意で起こした場合を除き、責任を負いません。</p>','<p>The content is based on public documents, company documents and news articles, and each entry links to its source. Mistakes or old information may still remain, and rules and designs differ by area and over time. Do not rely on this site for decisions on construction, disaster safety or law. Please check official documents.</p><p>The operator is not liable for damage caused by using this site, except where it is caused on purpose or by gross negligence.</p>'],
+['街で探すときのお願い','When you look for these things outside','<ul><li>車道に出たり、立ち止まって道をふさいだりしないでください。</li><li>電柱、信号、マンホール、消防の設備には、さわったり登ったりしないでください。</li><li>人の家や建物の敷地には入らず、写真に人や表札が写らないよう気をつけてください。</li></ul>','<ul><li>Do not step into the road or block the way.</li><li>Do not touch or climb poles, signals, manhole covers or fire equipment.</li><li>Do not enter private land, and take care not to photograph people or nameplates.</li></ul>'],
+['出典との関係','Our relationship with the sources','<p>出典の官公庁、会社、メディアは、このサイトの運営や監修にはかかわっていません。会社名や商品名は、それぞれの持ち主のものです。リンク先の内容は、リンク先の運営者が管理しています。</p>','<p>The public offices, companies and media listed as sources do not run, review or endorse this site. Company and product names belong to their owners. Linked pages are managed by their own operators.</p>'],
+['リンクと転載','Links and reuse','<p>リンクは自由です。文章や絵をまとめて転載したいときは、先に問い合わせ先へ連絡してください。</p>','<p>You are free to link to this site. If you want to reuse a large part of the text or pictures, please contact us first.</p>'],
+['作り方とフォント','How it is made, and the font','<p>文章、絵、プログラムを作るときに、AI（Claude）を使っています。</p><p>文字には「LINE Seed JP」（© LY Corporation）を、<a href="https://openfontlicense.org/" target="_blank" rel="noopener">SIL Open Font License 1.1</a>にもとづいて使っています。</p>','<p>AI (Claude) was used to make the text, pictures and code.</p><p>The font is LINE Seed JP (© LY Corporation), used under the <a href="https://openfontlicense.org/" target="_blank" rel="noopener">SIL Open Font License 1.1</a>.</p>']]},
+privacy:{title:['プライバシーポリシー','Privacy policy'],body:()=>[
+['集めない情報','What we do not collect','<p>このサイトには、会員登録も、運営者へ情報を送る入力フォームもありません。名前、メールアドレス、住所などを入力してもらうことはありません。アクセス解析、広告、Cookieも使っていません。</p>','<p>This site has no accounts and no forms to send. We never ask for your name, email or address. We do not use analytics, ads or cookies.</p>'],
+['あなたのブラウザに残る情報','What stays in your browser','<p>続きから遊べるように、次の情報を、あなたのブラウザの中（localStorage）に保存します。運営者には送られず、運営者が見ることもできません。</p><ul><li>どの問題に、どう答えたか</li><li>「自分で考える」で書いた答え</li><li>検索した言葉</li><li>選んだ言語、答え方、最後に見た一覧</li></ul><p>下のボタンか、ブラウザの「サイトデータの削除」で、いつでも消せます。</p><p><button class="btn" id="wipe" type="button">このブラウザの記録を消す</button></p>','<p>So that you can pick up where you left off, the following is saved inside your browser (localStorage). It is not sent to us, and we cannot see it.</p><ul><li>Which questions you answered, and how</li><li>Answers you wrote in "Think it out"</li><li>The word you searched for</li><li>Your language, answer style and the last list you opened</li></ul><p>You can delete it at any time with the button below, or by clearing site data in your browser.</p><p><button class="btn" id="wipe" type="button">Delete the records in this browser</button></p>'],
+['サイトを置いているサービスの記録','Records kept by the hosting service',`<p>このサイトは、次のサービスを使って公開しています：${fill('host','サービスの名前','')}</p><p>ページを表示するとき、このサービスに、IPアドレス、ブラウザの種類、見たページ、日時などが届き、サイトを表示し、不正なアクセスを防ぐために記録されることがあります。扱い方は、そのサービスのプライバシーポリシーで決められています。</p>`,`<p>This site is published with: ${fill('host','','name of the service')}</p><p>When you open a page, this service receives your IP address, browser type, the page you opened, the time and so on. It may record them to deliver the site and to stop abuse, under its own privacy policy.</p>`],
+['ほかの会社への送信','Sending data to other companies','<p>このサイトのプログラムが、あなたの情報をほかの会社へ送ることはありません。フォントもサイトの中に置いています。</p><p>これからアクセス解析や広告を使うときは、使い始める前に、送る情報、送り先、目的をこのページに書きます。</p>','<p>The code of this site does not send your information to other companies. The font is also stored inside the site.</p><p>If we start to use analytics or ads, we will first list on this page what is sent, to whom, and why.</p>'],
+['出典へのリンク','Links to sources','<p>出典のリンクを開くと、リンク先のサイトのルールで情報が扱われます。</p>','<p>When you open a source link, your information is handled under the rules of that site.</p>'],
+['問い合わせでもらった情報','Information you send when you contact us','<p>連絡をもらったときの名前、メールアドレス、内容は、返事をすることと、サイトを直すことだけに使います。法律で求められた場合を除き、ほかの人に渡しません。自分の情報を見たい、直したい、消したいときは、問い合わせ先へ連絡してください。</p>','<p>If you contact us, we use your name, email and message only to reply and to improve the site. We do not pass them to others unless the law requires it. To see, correct or delete your information, please contact us.</p>'],
+['運営者と変更','Operator and changes',`<ul><li>運営者：${fill('owner','運営者の名前','')}</li><li>問い合わせ先：${fill('contact','メールアドレスかフォーム','')}</li><li>制定日：${fill('since','公開日','')}</li></ul><p>内容を変えるときは、このページに変えた日と新しい内容を書きます。</p>`,`<ul><li>Run by: ${fill('owner','','name')}</li><li>Contact: ${fill('contact','','email or form')}</li><li>In effect from: ${fill('since','','date')}</li></ul><p>When we change this policy, we will put the date and the new text on this page.</p>`]]}
+};
+const page=k=>{$('#ptitle').textContent=t(...PAGES[k].title);$('#ptext').innerHTML=PAGES[k].body().map(b=>`<h2>${t(b[0],b[1])}</h2>${t(b[2],b[3])}`).join('')};
+
+/* 移動：リンクで進んだら先頭、戻ったら元の位置 */
+let cur='',link=false;const Y={};
+const route=e=>{const k=location.hash.slice(1),m=/^q(\d+)$/.exec(k),i=m&&Q[m[1]-1]?m[1]-1:-1,v=i>=0?'quiz':set(k)||k=='search'?'list':k=='zukan'?'zukan':k=='about'||k=='privacy'?'page':'home';
+ cur=k;if(e)seen=null;for(const s of['home','quiz','list','zukan','page'])$('#v-'+s).hidden=s!=v;
+ if(v=='list'&&k!='search'){S.ctx=k;save()}
+ v=='quiz'?quiz(i):v=='list'?list(k):v=='home'?home():v=='page'?page(k):0;
+ const c=v=='quiz'?'cat'+(CT.indexOf(Q[i].it[2])+1):v=='home'?'home':k;for(const a of document.querySelectorAll('#nav a'))a.toggleAttribute('aria-current',a.hash=='#'+c);
+ if(e){scrollTo(0,link?0:Y[k]||0);if(link)$('#v-'+v+' h1')?.focus({preventScroll:true})}link=false};
+addEventListener('hashchange',route);addEventListener('scroll',()=>{if(location.hash.slice(1)==cur)Y[cur]=scrollY},{passive:true});
+
+const redraw=(b,i)=>{const w=b.closest('#day')?'#day':'#qm';w=='#day'?day():quiz(i);return w};
+document.addEventListener('input',e=>{const k=e.target.dataset.memo;if(k){S.memo[k]=e.target.value;save()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),b=e.target.closest('button');
+ if(a){link=true;if(a.dataset.ctx){S.ctx=a.dataset.ctx;save()}else if(a.closest('.zk,.rows,#allc'))S.ctx='';if(a.hash=='#'+cur||!cur&&a.hash=='#home')scrollTo(0,0)}
+ if(!b)return;const d=b.dataset;
+ if(d.o){const i=+d.i;S.ans[i]=+d.o;seen=null;save();const w=redraw(b,i),g=$(w+' .go');g.focus({preventScroll:true});g.scrollIntoView({block:'nearest'})}
+ else if(d.show){const i=seen=+d.show,w=redraw(b,i);$(w+' .big').focus({preventScroll:true})}
+ else if(d.redo){const i=+d.redo;S.ans[i]=null;delete S.memo[i];O[i]=mix([0,1,2,3]);seen=null;save();const w=redraw(b,i);$(w+' .a button,'+w+' .a textarea').focus({preventScroll:true})}
+ else if(d.think){S.think=d.think=='1';seen=null;save();frame();route()}
+ else if(b.id=='lang'){S.en=!S.en;save();frame();route()}
+ else if(d.more){const k=d.more,n=pages[k]||STEP;pages[k]=n+STEP;k=='all'?allq():list(k);$(k=='all'?'#allc':'#lc').children[n]?.focus({preventScroll:true})}
+ else if(d.reset){for(const i of set(d.reset).ids){S.ans[i]=null;delete S.memo[i];O[i]=mix([0,1,2,3])}save();list(d.reset)}
+ else if(b.id=='wipe'){if(!d.sure){d.sure=1;b.textContent=t('本当に消す（元に戻せません）','Really delete (cannot be undone)')}else{try{localStorage.removeItem('machi-are')}catch(e){}S={...S,ans:Q.map(()=>null),ctx:'',find:'',memo:{}};seen=null;$('#find').value='';b.disabled=true;b.textContent=t('消しました','Deleted')}}
+ else if(b.id=='tgl'){open=!open;delete pages.all;allq()}
+ else if(b.id=='rnd'){const f=all.filter(i=>!done(i)),p=f.length?f:all;link=true;S.ctx='';location.hash='q'+(p[Math.random()*p.length|0]+1)}});
+$('#find').addEventListener('input',e=>{S.find=e.target.value;save();if(cur=='search')list('search');else location.hash='search'});
+
+const start=d=>{let o=d&&d.ans?d:null;if(!o)try{o=JSON.parse(localStorage.getItem('machi-are'))}catch(e){}
+ if(o&&Array.isArray(o.ans)&&o.ans.length<=Q.length){S.ans=Q.map((q,i)=>{const a=o.ans[i],n=typeof a=='string'?[q.a,...q.w].indexOf(a):a;return Number.isInteger(n)&&n>=0&&n<6?n:null});S.ctx=String(o.ctx||'');S.find=String(o.find||'');S.en=!!o.en;S.think=!!o.think;S.memo=o.memo&&typeof o.memo=='object'?o.memo:{}}
+ $('#find').value=S.find;frame();route()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
